@@ -1,0 +1,6 @@
+intervention_id,city,name,type,lat,lon,radius_km,start_year,status,source
+D01,delhi,Sanjay Van & South Ridge Urban Forest Restoration,urban_forest,28.5500,77.2000,1.5,2019,completed,DDA Greening & Delhi Forest Dept (2019)
+D02,delhi,East Delhi Cool-Roof & Heat Mitigation Pilot,cool_roof,28.6400,77.3000,1.5,2020,completed,Delhi Heat Action Plan / MCD (2020)
+B01,bengaluru,Hebbal-Nagawara Lake Rejuvenation & Buffer Greening,water_body_restoration,13.0400,77.6500,1.5,2019,completed,BBMP / Bengaluru Smart City Ltd (2019)
+B02,bengaluru,South Bengaluru Urban Green Corridor & Plantation,urban_forest,12.9000,77.5900,2.0,2020,completed,BBMP Smart Cities Mission (2020)
+P01,pune,Mula-Mutha Riverfront Greening & Ecological Park,urban_forest,18.5300,73.8500,2.0,2019,completed,Pune Smart City Development Corp (2019)

@@ -1,0 +1,38 @@
+# PRJ-20 Smart City Resilience - analysis configuration
+# Boundary files are looked up in data/raw/city_boundaries/<city id>/ (any *.shp or *.geojson).
+
+cities:
+  delhi:
+    name: Delhi
+    state: NCT of Delhi
+    center: [28.6139, 77.2090]      # lat, lon
+  bengaluru:
+    name: Bengaluru
+    state: Karnataka
+    center: [12.9716, 77.5946]
+  pune:
+    name: Pune
+    state: Maharashtra
+    center: [18.5204, 73.8567]
+
+analysis:
+  start_year: 2015
+  end_year: 2024
+  grid_step_deg: 0.015              # ~1.6 km analysis cells
+  season: [3, 5]                    # Mar-May pre-monsoon composite (peak heat in India)
+  hotspot_neighbors: 8
+  uhi_reference_percentile: 20      # outermost 20% of cells (by distance from centre) = rural reference
+
+vulnerability:
+  # Heat vulnerability = exposure + sensitivity + (1 - adaptive capacity)
+  weights:
+    exposure: 0.40
+    sensitivity: 0.30
+    adaptive_capacity: 0.30
+
+lulc_classes:
+  1: Built-up
+  2: Dense vegetation
+  3: Water
+  4: Barren / sparse
+  5: Cropland / grass

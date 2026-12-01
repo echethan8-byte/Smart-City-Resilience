@@ -1,0 +1,1906 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Smart City Resilience PRJ-20 - Step 9: Overall Workflow</title>
+  <!-- Tailwind CSS v3 with Plugins -->
+  <link rel="stylesheet" href="assets/vendor/tailwind.css" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css" />
+  <!-- Tailwind Configuration for Custom Emerald/Cyan/Theme Colors -->
+
+  <!-- BEGIN: Custom CSS Styling -->
+  <style data-purpose="custom-scrollbars-and-accents">
+    /* Subtle custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 3px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    .flow-connector::after {
+      content: '';
+      position: absolute;
+      right: -12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 0;
+      height: 0;
+      border-top: 5px solid transparent;
+      border-bottom: 5px solid transparent;
+      border-left: 6px solid #10b981;
+    }
+  </style>
+  <!-- END: Custom CSS Styling -->
+</head>
+
+<body
+  class="bg-slate-100 text-slate-800 antialiased min-h-screen flex flex-col font-sans select-none overflow-x-hidden">
+  <!-- BEGIN: MainContainer -->
+  <div class="flex flex-1 w-full min-h-screen">
+    <!-- BEGIN: LeftSidebar -->
+    <aside class="w-64 bg-emerald-950 text-white flex flex-col justify-between shrink-0 shadow-xl z-20"
+      style="background-color: #03261d; color: #ffffff;" data-purpose="sidebar-navigation">
+      <div>
+        <!-- Logo & Branding -->
+        <div class="px-5 py-4 border-b border-emerald-900/60 flex items-center gap-3">
+          <div
+            class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-300 flex items-center justify-center shadow-lg shadow-emerald-900/50">
+            <i class="fa-solid fa-tree-city text-white text-xl"></i>
+          </div>
+          <div>
+            <div class="text-base font-bold tracking-tight text-white flex items-center gap-1.5">
+              Smart City
+            </div>
+            <p class="text-[10px] text-emerald-300/70 uppercase tracking-wider font-semibold">Resilience Matrix</p>
+          </div>
+        </div>
+        <!-- Navigation Links -->
+        <nav class="p-3 space-y-1 text-xs font-medium">
+          <!-- Step 1 / Home -->
+          <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-emerald-100/80 hover:bg-emerald-900/50 hover:text-white transition-all group"
+            href="overview.html">
+            <i
+              class="fa-solid fa-house text-emerald-400 w-4 text-center group-hover:scale-110 transition-transform"></i>
+            <span>Home (Overview)</span>
+          </a>
+          <!-- Step 2 / Spatial Analysis -->
+          <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-emerald-100/80 hover:bg-emerald-900/50 hover:text-white transition-all group"
+            href="spatial.html">
+            <i class="fa-solid fa-leaf text-emerald-400 w-4 text-center group-hover:scale-110 transition-transform"></i>
+            <span>Green Space (Spatial)</span>
+          </a>
+          <!-- Step 3 / Time-Series Analysis -->
+          <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-emerald-100/80 hover:bg-emerald-900/50 hover:text-white transition-all group"
+            href="timeseries.html">
+            <i
+              class="fa-solid fa-temperature-half text-rose-400 w-4 text-center group-hover:scale-110 transition-transform"></i>
+            <span>Heat Analysis (Time Series)</span>
+          </a>
+          <!-- Step 4 / AI/ML Models -->
+          <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-emerald-100/80 hover:bg-emerald-900/50 hover:text-white transition-all group"
+            href="ml.html">
+            <i class="fa-solid fa-brain text-cyan-400 w-4 text-center group-hover:scale-110 transition-transform"></i>
+            <span>AI Predictions (ML)</span>
+          </a>
+          <!-- Step 5 / Policy Impact -->
+          <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-emerald-100/80 hover:bg-emerald-900/50 hover:text-white transition-all group"
+            href="policy.html">
+            <i
+              class="fa-solid fa-clipboard-check text-amber-400 w-4 text-center group-hover:scale-110 transition-transform"></i>
+            <span>Policy Impact</span>
+          </a>
+          <!-- Step 6 / Reports -->
+          <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-emerald-100/80 hover:bg-emerald-900/50 hover:text-white transition-all group"
+            href="reports.html">
+            <i
+              class="fa-solid fa-file-lines text-emerald-300 w-4 text-center group-hover:scale-110 transition-transform"></i>
+            <span>Reports &amp; Downloads</span>
+          </a>
+          <!-- Step 7 / Key Insights -->
+          <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-emerald-100/80 hover:bg-emerald-900/50 hover:text-white transition-all group"
+            href="insights.html">
+            <i
+              class="fa-solid fa-lightbulb text-yellow-300 w-4 text-center group-hover:scale-110 transition-transform"></i>
+            <span>Insights &amp; Recommendations</span>
+          </a>
+          <!-- Earth Engine -->
+          <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-emerald-100/80 hover:bg-emerald-900/50 hover:text-white transition-all group"
+            href="earthengine.html">
+            <i
+              class="fa-solid fa-earth-americas text-blue-400 w-4 text-center group-hover:scale-110 transition-transform"></i>
+            <span>Earth Engine (GEE)</span>
+          </a>
+          <!-- Step 8 / Workflow (Active Item) -->
+          <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-emerald-600 text-white font-semibold shadow-md relative"
+            href="workflow.html">
+            <div class="absolute -left-3 w-1.5 h-6 bg-emerald-300 rounded-r-full"></div>
+            <i class="fa-solid fa-diagram-project text-white w-4 text-center"></i>
+            <span>Workflow (Project flow)</span>
+          </a>
+        </nav>
+      </div>
+      <!-- Bottom Badge in Sidebar -->
+      <div class="p-4 border-t border-emerald-900/40">
+        <div
+          class="bg-gradient-to-b from-emerald-900/60 to-emerald-950/80 p-3.5 rounded-xl border border-emerald-700/30 text-center flex flex-col items-center">
+          <div
+            class="w-12 h-12 mb-2 rounded-full bg-emerald-800/60 border border-emerald-500/40 flex items-center justify-center">
+            <i class="fa-solid fa-seedling text-emerald-300 text-xl"></i>
+          </div>
+          <p class="text-xs font-semibold text-emerald-100 leading-snug">Greener Cities</p>
+          <p class="text-[11px] text-emerald-300/80">Healthier Communities</p>
+          <span class="text-[9px] mt-1 text-emerald-400/90 uppercase tracking-widest font-bold">A Resilient
+            Future</span>
+        </div>
+      </div>
+    </aside>
+    <!-- END: LeftSidebar -->
+    <!-- BEGIN: MainContentArea -->
+    <div class="flex-1 flex flex-col min-w-0 bg-[#f4f7f6]">
+      <!-- BEGIN: TopHeader -->
+      <header
+        class="bg-white border-b border-slate-200 px-6 py-2.5 flex items-center justify-between shadow-sm relative z-10"
+        data-purpose="top-header">
+        <div class="flex items-center gap-4">
+          <div>
+            <div class="flex items-center gap-2.5">
+              <h1 class="text-lg font-bold text-slate-800 tracking-tight flex items-center gap-2">
+                <span>Smart City Resilience</span>
+                <span
+                  class="bg-emerald-600 text-white text-[11px] font-bold px-2 py-0.5 rounded tracking-wide">PRJ-20</span>
+              </h1>
+              <span
+                class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-100 text-emerald-800 border border-emerald-300">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse"></span>
+                Active System
+              </span>
+            </div>
+            <p class="text-[11px] text-slate-500 font-medium">Spatio-Temporal Dynamics of Green Spaces and Urban Heat
+              Islands</p>
+          </div>
+        </div>
+        <!-- Right Side: City Banner Art & User Actions -->
+        <div class="flex items-center gap-5">
+          <!-- Illustration banner placeholder (Urban skyline graphic simulation) -->
+          <div
+            class="hidden lg:flex items-center gap-1 bg-gradient-to-r from-emerald-50/70 via-teal-50 to-blue-50/80 px-3 py-1 rounded-lg border border-slate-200/80">
+            <i class="fa-solid fa-city text-emerald-600 text-sm"></i>
+            <span class="text-[11px] font-semibold text-slate-600">GeoSpatial Engine v3.4</span>
+          </div>
+          <!-- Notification Bell -->
+          <div class="relative cursor-pointer">
+            <div
+              class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 hover:bg-slate-200 transition">
+              <i class="fa-regular fa-bell text-sm"></i>
+            </div>
+            <span
+              class="absolute -top-1 -right-1 w-4 h-4 bg-red-500 text-white text-[9px] font-bold rounded-full flex items-center justify-center border border-white">3</span>
+          </div>
+          <!-- User Profile -->
+          <div class="flex items-center gap-2.5 pl-2 border-l border-slate-200">
+            <div
+              class="w-8 h-8 rounded-full bg-teal-800 text-white flex items-center justify-center font-bold text-xs ring-2 ring-emerald-500/30">
+              <i class="fa-solid fa-user-tie"></i>
+            </div>
+            <div class="leading-tight">
+              <div class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Welcome,</div>
+              <div class="text-xs font-bold text-slate-700">Researcher</div>
+            </div>
+          </div>
+        </div>
+      </header>
+      <!-- END: TopHeader -->
+      <!-- BEGIN: SubHeaderControls -->
+      <section
+        class="bg-white/80 backdrop-blur border-b border-slate-200 px-6 py-2.5 flex flex-wrap items-center justify-between gap-4"
+        data-purpose="subheader-controls">
+        <!-- Title and description -->
+        <div class="flex items-center gap-3">
+          <div
+            class="w-9 h-9 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center text-base shadow-sm border border-emerald-300">
+            <i class="fa-solid fa-diagram-project"></i>
+          </div>
+          <div>
+            <h2 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+              Step 9: Overall Workflow <span class="text-xs text-slate-500 font-semibold">(Project Flow)</span>
+            </h2>
+            <p class="text-[11px] text-slate-500">End-to-end process from data collection to insights and decision
+              support</p>
+          </div>
+        </div>
+        <!-- Filter View Controls -->
+        <div class="flex items-center gap-3">
+          <!-- Select City -->
+          <div
+            class="flex items-center bg-white border border-slate-200 rounded-md px-2.5 py-1 text-xs shadow-xs hover:border-emerald-500 transition">
+            <i class="fa-solid fa-location-dot text-emerald-700 mr-2 text-xs"></i>
+            <div class="text-left">
+              <span class="block text-[9px] font-bold text-slate-400 uppercase leading-none">Select City</span>
+              <select
+                class="bg-transparent border-0 p-0 text-xs font-semibold text-slate-700 focus:ring-0 cursor-pointer pr-4">
+                <option>All Cities</option>
+                <option>Delhi NCR</option>
+                <option>Bengaluru</option>
+                <option>Mumbai</option>
+              </select>
+            </div>
+          </div>
+          <!-- Select Period -->
+          <div
+            class="flex items-center bg-white border border-slate-200 rounded-md px-2.5 py-1 text-xs shadow-xs hover:border-emerald-500 transition">
+            <i class="fa-solid fa-calendar-days text-emerald-700 mr-2 text-xs"></i>
+            <div class="text-left">
+              <span class="block text-[9px] font-bold text-slate-400 uppercase leading-none">Select Period</span>
+              <select
+                class="bg-transparent border-0 p-0 text-xs font-semibold text-slate-700 focus:ring-0 cursor-pointer pr-4">
+                <option>2005 – 2026</option>
+                <option>2010 – 2020</option>
+                <option>2020 – 2026</option>
+              </select>
+            </div>
+          </div>
+          <!-- Select View -->
+          <div
+            class="flex items-center bg-white border border-slate-200 rounded-md px-2.5 py-1 text-xs shadow-xs hover:border-emerald-500 transition">
+            <i class="fa-solid fa-layer-group text-emerald-700 mr-2 text-xs"></i>
+            <div class="text-left">
+              <span class="block text-[9px] font-bold text-slate-400 uppercase leading-none">Select View</span>
+              <select
+                class="bg-transparent border-0 p-0 text-xs font-semibold text-slate-700 focus:ring-0 cursor-pointer pr-4">
+                <option>Complete Workflow</option>
+                <option>Technical View</option>
+                <option>Executive Summary</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- END: SubHeaderControls -->
+      <!-- BEGIN: ContentBody -->
+      <main class="p-4 space-y-4 flex-1">
+        <!-- BEGIN: 7StageHighLevelFlowchart -->
+        <section class="bg-white rounded-xl p-3 border border-slate-200 shadow-xs" data-purpose="high-level-pipeline">
+          <div class="grid grid-cols-7 gap-2.5 items-stretch relative"
+            style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));">
+            <!-- Stage 1: Data Sources -->
+            <div
+              class="bg-blue-50/70 border border-blue-200 rounded-lg p-2.5 flex flex-col justify-between relative group hover:shadow-md transition">
+              <div class="bg-blue-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full text-center shadow-xs">
+                Data Sources
+              </div>
+              <div class="flex justify-center items-center my-2 text-blue-700 text-2xl gap-2">
+                <i class="fa-solid fa-satellite"></i>
+                <i class="fa-solid fa-database text-lg"></i>
+              </div>
+              <p class="text-[10px] font-medium text-slate-700 text-center leading-tight">
+                Satellite, Census, Policy, GIS Data
+              </p>
+              <div class="hidden xl:flex absolute -right-2 top-1/2 -translate-y-1/2 text-slate-400 z-10">
+                <i class="fa-solid fa-chevron-right text-xs"></i>
+              </div>
+            </div>
+            <!-- Stage 2: Preprocessing -->
+            <div
+              class="bg-emerald-50/70 border border-emerald-200 rounded-lg p-2.5 flex flex-col justify-between relative group hover:shadow-md transition">
+              <div
+                class="bg-emerald-700 text-white text-[10px] font-bold px-2 py-0.5 rounded-full text-center shadow-xs">
+                Preprocessing
+              </div>
+              <div class="flex justify-center items-center my-2 text-emerald-700 text-2xl">
+                <i class="fa-solid fa-gear"></i>
+              </div>
+              <p class="text-[10px] font-medium text-slate-700 text-center leading-tight">
+                Cloud Masking, Scaling, Clipping, Mosaicking
+              </p>
+              <div class="hidden xl:flex absolute -right-2 top-1/2 -translate-y-1/2 text-slate-400 z-10">
+                <i class="fa-solid fa-chevron-right text-xs"></i>
+              </div>
+            </div>
+            <!-- Stage 3: Index Generation -->
+            <div
+              class="bg-teal-50/70 border border-teal-200 rounded-lg p-2.5 flex flex-col justify-between relative group hover:shadow-md transition">
+              <div class="bg-teal-700 text-white text-[10px] font-bold px-2 py-0.5 rounded-full text-center shadow-xs">
+                Index Generation
+              </div>
+              <div class="flex justify-center items-center my-2 text-teal-700 text-2xl">
+                <i class="fa-solid fa-layer-group"></i>
+              </div>
+              <p class="text-[10px] font-medium text-slate-700 text-center leading-tight font-semibold">
+                NDVI, LST, NDBI, NDWI, LULC
+              </p>
+              <div class="hidden xl:flex absolute -right-2 top-1/2 -translate-y-1/2 text-slate-400 z-10">
+                <i class="fa-solid fa-chevron-right text-xs"></i>
+              </div>
+            </div>
+            <!-- Stage 4: Spatial & Temporal Analysis -->
+            <div
+              class="bg-lime-50/70 border border-lime-300 rounded-lg p-2.5 flex flex-col justify-between relative group hover:shadow-md transition">
+              <div
+                class="bg-lime-800 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full text-center shadow-xs">
+                Spatial &amp; Temporal Analysis
+              </div>
+              <div class="flex justify-center items-center my-2 text-lime-800 text-2xl">
+                <i class="fa-solid fa-chart-area"></i>
+              </div>
+              <p class="text-[10px] font-medium text-slate-700 text-center leading-tight">
+                Change Detection, Trends, Correlation, SUHI
+              </p>
+              <div class="hidden xl:flex absolute -right-2 top-1/2 -translate-y-1/2 text-slate-400 z-10">
+                <i class="fa-solid fa-chevron-right text-xs"></i>
+              </div>
+            </div>
+            <!-- Stage 5: AI/ML Modeling -->
+            <div
+              class="bg-purple-50/70 border border-purple-200 rounded-lg p-2.5 flex flex-col justify-between relative group hover:shadow-md transition">
+              <div
+                class="bg-purple-700 text-white text-[10px] font-bold px-2 py-0.5 rounded-full text-center shadow-xs">
+                AI/ML Modeling
+              </div>
+              <div class="flex justify-center items-center my-2 text-purple-700 text-2xl">
+                <i class="fa-solid fa-brain"></i>
+              </div>
+              <p class="text-[10px] font-medium text-slate-700 text-center leading-tight font-semibold">
+                RF, XGBoost, LSTM, K-Means, SHAP
+              </p>
+              <div class="hidden xl:flex absolute -right-2 top-1/2 -translate-y-1/2 text-slate-400 z-10">
+                <i class="fa-solid fa-chevron-right text-xs"></i>
+              </div>
+            </div>
+            <!-- Stage 6: Policy Evaluation -->
+            <div
+              class="bg-amber-50/70 border border-amber-200 rounded-lg p-2.5 flex flex-col justify-between relative group hover:shadow-md transition">
+              <div class="bg-amber-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full text-center shadow-xs">
+                Policy Evaluation
+              </div>
+              <div class="flex justify-center items-center my-2 text-amber-600 text-2xl">
+                <i class="fa-solid fa-clipboard-check"></i>
+              </div>
+              <p class="text-[10px] font-medium text-slate-700 text-center leading-tight">
+                Smart Cities Mission Interventions, DiD Analysis
+              </p>
+              <div class="hidden xl:flex absolute -right-2 top-1/2 -translate-y-1/2 text-slate-400 z-10">
+                <i class="fa-solid fa-chevron-right text-xs"></i>
+              </div>
+            </div>
+            <!-- Stage 7: Decision Support (Dashboard) -->
+            <div
+              class="bg-emerald-900/10 border border-emerald-500 rounded-lg p-2.5 flex flex-col justify-between relative group hover:shadow-md transition">
+              <div
+                class="bg-emerald-800 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full text-center shadow-xs">
+                Decision Support (Dashboard)
+              </div>
+              <div class="flex justify-center items-center my-2 text-emerald-800 text-2xl">
+                <i class="fa-solid fa-chart-column"></i>
+              </div>
+              <p class="text-[10px] font-medium text-slate-700 text-center leading-tight font-medium">
+                Interactive Maps, Reports, Insights, Recommendations
+              </p>
+            </div>
+          </div>
+        </section>
+        <!-- END: 7StageHighLevelFlowchart -->
+        <!-- BEGIN: MiddleSection (Detailed 9-Step + System Architecture) -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <!-- Left Card: Detailed 9-Step Project Workflow (60% width) -->
+          <div
+            class="lg:col-span-7 bg-white rounded-xl border border-slate-200 p-3.5 shadow-xs flex flex-col justify-between"
+            data-purpose="detailed-workflow-steps">
+            <div class="flex items-center gap-2 pb-2.5 border-b border-slate-100">
+              <div
+                class="w-6 h-6 rounded bg-emerald-100 text-emerald-800 flex items-center justify-center text-xs font-bold">
+                <i class="fa-solid fa-bars-staggered"></i>
+              </div>
+              <h3 class="text-xs font-bold text-slate-800 uppercase tracking-wide">Detailed 9-Step Project Workflow</h3>
+            </div>
+            <!-- 9 Steps Grid Container -->
+            <div class="grid grid-cols-9 gap-1.5 pt-3"
+              style="display: grid; grid-template-columns: repeat(9, minmax(0, 1fr));">
+              <!-- Step 1: Login -->
+              <a href="login.html"
+                class="flex flex-col items-center text-center p-1.5 rounded-lg border border-slate-100 hover:border-emerald-300 bg-slate-50/50 hover:bg-emerald-50/30 transition cursor-pointer group">
+                <span
+                  class="w-5 h-5 rounded-full bg-teal-600 text-white text-[10px] font-bold flex items-center justify-center mb-1 group-hover:scale-110 transition-transform">1</span>
+                <i class="fa-solid fa-user-lock text-teal-600 text-sm mb-1"></i>
+                <div class="text-[10px] font-bold text-slate-800">Login</div>
+                <div class="text-[9px] text-slate-500 leading-tight mt-1">User auth &amp; access</div>
+              </a>
+              <!-- Step 2: Home -->
+              <a href="overview.html"
+                class="flex flex-col items-center text-center p-1.5 rounded-lg border border-slate-100 hover:border-emerald-300 bg-slate-50/50 hover:bg-emerald-50/30 transition cursor-pointer group">
+                <span
+                  class="w-5 h-5 rounded-full bg-emerald-600 text-white text-[10px] font-bold flex items-center justify-center mb-1 group-hover:scale-110 transition-transform">2</span>
+                <i class="fa-solid fa-house-chimney text-emerald-600 text-sm mb-1"></i>
+                <div class="text-[10px] font-bold text-slate-800">Home</div>
+                <div class="text-[9px] text-slate-500 leading-tight mt-1">Project overview</div>
+              </a>
+              <!-- Step 3: Spatial Analysis -->
+              <a href="spatial.html"
+                class="flex flex-col items-center text-center p-1.5 rounded-lg border border-slate-100 hover:border-emerald-300 bg-slate-50/50 hover:bg-emerald-50/30 transition cursor-pointer group">
+                <span
+                  class="w-5 h-5 rounded-full bg-cyan-700 text-white text-[10px] font-bold flex items-center justify-center mb-1 group-hover:scale-110 transition-transform">3</span>
+                <i class="fa-solid fa-map-location-dot text-cyan-700 text-sm mb-1"></i>
+                <div class="text-[10px] font-bold text-slate-800">Spatial</div>
+                <div class="text-[9px] text-slate-500 leading-tight mt-1">NDVI, LST, LULC</div>
+              </a>
+              <!-- Step 4: Time-Series -->
+              <a href="timeseries.html"
+                class="flex flex-col items-center text-center p-1.5 rounded-lg border border-slate-100 hover:border-emerald-300 bg-slate-50/50 hover:bg-emerald-50/30 transition cursor-pointer group">
+                <span
+                  class="w-5 h-5 rounded-full bg-green-700 text-white text-[10px] font-bold flex items-center justify-center mb-1 group-hover:scale-110 transition-transform">4</span>
+                <i class="fa-solid fa-chart-line text-green-700 text-sm mb-1"></i>
+                <div class="text-[10px] font-bold text-slate-800">Time-Series</div>
+                <div class="text-[9px] text-slate-500 leading-tight mt-1">Trends &amp; change</div>
+              </a>
+              <!-- Step 5: AI/ML Models -->
+              <a href="ml.html"
+                class="flex flex-col items-center text-center p-1.5 rounded-lg border border-slate-100 hover:border-emerald-300 bg-slate-50/50 hover:bg-emerald-50/30 transition cursor-pointer group">
+                <span
+                  class="w-5 h-5 rounded-full bg-purple-700 text-white text-[10px] font-bold flex items-center justify-center mb-1 group-hover:scale-110 transition-transform">5</span>
+                <i class="fa-solid fa-brain text-purple-700 text-sm mb-1"></i>
+                <div class="text-[10px] font-bold text-slate-800">AI / ML</div>
+                <div class="text-[9px] text-slate-500 leading-tight mt-1">RF &amp; XGBoost</div>
+              </a>
+              <!-- Step 6: Policy & Interventions -->
+              <a href="policy.html"
+                class="flex flex-col items-center text-center p-1.5 rounded-lg border border-slate-100 hover:border-emerald-300 bg-slate-50/50 hover:bg-emerald-50/30 transition cursor-pointer group">
+                <span
+                  class="w-5 h-5 rounded-full bg-emerald-700 text-white text-[10px] font-bold flex items-center justify-center mb-1 group-hover:scale-110 transition-transform">6</span>
+                <i class="fa-solid fa-leaf text-emerald-700 text-sm mb-1"></i>
+                <div class="text-[10px] font-bold text-slate-800">Policy</div>
+                <div class="text-[9px] text-slate-500 leading-tight mt-1">Greening impact</div>
+              </a>
+              <!-- Step 7: Reports -->
+              <a href="reports.html"
+                class="flex flex-col items-center text-center p-1.5 rounded-lg border border-slate-100 hover:border-emerald-300 bg-slate-50/50 hover:bg-emerald-50/30 transition cursor-pointer group">
+                <span
+                  class="w-5 h-5 rounded-full bg-blue-700 text-white text-[10px] font-bold flex items-center justify-center mb-1 group-hover:scale-110 transition-transform">7</span>
+                <i class="fa-solid fa-file-arrow-down text-blue-700 text-sm mb-1"></i>
+                <div class="text-[10px] font-bold text-slate-800">Reports</div>
+                <div class="text-[9px] text-slate-500 leading-tight mt-1">PDF, CSV, JSON</div>
+              </a>
+              <!-- Step 8: Key Insights -->
+              <a href="insights.html"
+                class="flex flex-col items-center text-center p-1.5 rounded-lg border border-slate-100 hover:border-emerald-300 bg-slate-50/50 hover:bg-emerald-50/30 transition cursor-pointer group">
+                <span
+                  class="w-5 h-5 rounded-full bg-amber-600 text-white text-[10px] font-bold flex items-center justify-center mb-1 group-hover:scale-110 transition-transform">8</span>
+                <i class="fa-regular fa-lightbulb text-amber-600 text-sm mb-1"></i>
+                <div class="text-[10px] font-bold text-slate-800">Insights</div>
+                <div class="text-[9px] text-slate-500 leading-tight mt-1">Key findings</div>
+              </a>
+              <!-- Step 9: Workflow (Highlighted Active) -->
+              <a href="workflow.html"
+                class="flex flex-col items-center text-center p-1.5 rounded-lg border-2 border-emerald-500 bg-emerald-50/80 shadow-xs cursor-pointer">
+                <span
+                  class="w-5 h-5 rounded-full bg-emerald-800 text-white text-[10px] font-bold flex items-center justify-center mb-1">9</span>
+                <i class="fa-solid fa-diagram-project text-emerald-800 text-sm mb-1"></i>
+                <div class="text-[10px] font-extrabold text-emerald-950">Workflow</div>
+                <div class="text-[9px] text-emerald-900 leading-tight mt-1 font-medium">Methodology</div>
+              </a>
+            </div>
+          </div>
+          <!-- Right Card: System Architecture (40% width) -->
+          <div
+            class="lg:col-span-5 bg-white rounded-xl border border-slate-200 p-3.5 shadow-xs flex flex-col justify-between"
+            data-purpose="system-architecture-flow">
+            <div class="flex items-center gap-2 pb-2.5 border-b border-slate-100">
+              <div
+                class="w-6 h-6 rounded bg-emerald-100 text-emerald-800 flex items-center justify-center text-xs font-bold">
+                <i class="fa-solid fa-cubes-stacked"></i>
+              </div>
+              <h3 class="text-xs font-bold text-slate-800 uppercase tracking-wide">System Architecture</h3>
+            </div>
+            <!-- 3-Tier Multi-column Pipeline -->
+            <div class="grid grid-cols-3 gap-2 pt-2.5 items-center">
+              <!-- Tier 1: Input Data -->
+              <div class="space-y-1.5">
+                <div class="p-1.5 rounded border border-blue-200 bg-blue-50/50 flex items-center gap-1.5">
+                  <i class="fa-solid fa-satellite text-blue-700 text-xs"></i>
+                  <span class="text-[10px] font-semibold text-slate-700 leading-none">Landsat/Sentinel/MODIS</span>
+                </div>
+                <div class="p-1.5 rounded border border-blue-200 bg-blue-50/50 flex items-center gap-1.5">
+                  <i class="fa-solid fa-users text-blue-700 text-xs"></i>
+                  <span class="text-[10px] font-semibold text-slate-700 leading-none">Census &amp; Population</span>
+                </div>
+                <div class="p-1.5 rounded border border-blue-200 bg-blue-50/50 flex items-center gap-1.5">
+                  <i class="fa-solid fa-file-shield text-blue-700 text-xs"></i>
+                  <span class="text-[10px] font-semibold text-slate-700 leading-none">Smart Cities Policy</span>
+                </div>
+                <div class="p-1.5 rounded border border-blue-200 bg-blue-50/50 flex items-center gap-1.5">
+                  <i class="fa-solid fa-map-pin text-blue-700 text-xs"></i>
+                  <span class="text-[10px] font-semibold text-slate-700 leading-none">City Boundaries (GIS)</span>
+                </div>
+              </div>
+              <!-- Tier 2: Processing & Analysis -->
+              <div class="space-y-1.5 relative border-l border-r border-slate-200 px-2">
+                <div class="text-[9px] font-bold text-center text-slate-500 uppercase tracking-wider mb-1">Processing
+                  &amp; Analysis</div>
+                <div class="p-1.5 rounded border border-teal-200 bg-teal-50/70 flex items-center gap-1.5">
+                  <i class="fa-solid fa-globe text-teal-700 text-xs"></i>
+                  <div>
+                    <div class="text-[10px] font-bold text-slate-800 leading-none">Google Earth Engine</div>
+                    <div class="text-[8px] text-slate-500">(Satellite Processing)</div>
+                  </div>
+                </div>
+                <div class="p-1.5 rounded border border-teal-200 bg-teal-50/70 flex items-center gap-1.5">
+                  <i class="fa-brands fa-python text-yellow-600 text-xs"></i>
+                  <div>
+                    <div class="text-[10px] font-bold text-slate-800 leading-none">Python (AI/ML &amp; Analysis)</div>
+                  </div>
+                </div>
+                <div class="p-1.5 rounded border border-teal-200 bg-teal-50/70 flex items-center gap-1.5">
+                  <i class="fa-solid fa-draw-polygon text-emerald-700 text-xs"></i>
+                  <div>
+                    <div class="text-[10px] font-bold text-slate-800 leading-none">GIS / QGIS (Spatial Analysis)</div>
+                  </div>
+                </div>
+              </div>
+              <!-- Tier 3: Output & Application -->
+              <div class="space-y-1.5">
+                <div class="text-[9px] font-bold text-center text-purple-700 uppercase tracking-wider mb-1">Output &amp;
+                  Application</div>
+                <div class="p-1.5 rounded border border-purple-200 bg-purple-50/70 flex items-center gap-1.5">
+                  <i class="fa-solid fa-tv text-purple-700 text-xs"></i>
+                  <span class="text-[10px] font-bold text-slate-800 leading-none">Interactive Dashboard
+                    (Streamlit)</span>
+                </div>
+                <div class="p-1.5 rounded border border-purple-200 bg-purple-50/70 flex items-center gap-1.5">
+                  <i class="fa-solid fa-map text-purple-700 text-xs"></i>
+                  <span class="text-[10px] font-semibold text-slate-700 leading-none">Maps &amp; Visualizations</span>
+                </div>
+                <div class="p-1.5 rounded border border-purple-200 bg-purple-50/70 flex items-center gap-1.5">
+                  <i class="fa-solid fa-file-export text-purple-700 text-xs"></i>
+                  <span class="text-[10px] font-semibold text-slate-700 leading-none">Reports &amp; Data Exports</span>
+                </div>
+                <div class="p-1.5 rounded border border-purple-200 bg-purple-50/70 flex items-center gap-1.5">
+                  <i class="fa-solid fa-bullhorn text-purple-700 text-xs"></i>
+                  <span class="text-[10px] font-semibold text-slate-700 leading-none">Policy Recommendations</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- END: MiddleSection -->
+        <!-- BEGIN: Bottom4GridSection -->
+        <section class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+          <!-- Card 1: Datasets & Sources -->
+          <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-xs flex flex-col justify-between"
+            data-purpose="datasets-table">
+            <div>
+              <div class="flex items-center gap-2 pb-2 mb-2 border-b border-slate-100">
+                <div
+                  class="w-6 h-6 rounded bg-emerald-100 text-emerald-800 flex items-center justify-center text-xs font-bold">
+                  <i class="fa-solid fa-database"></i>
+                </div>
+                <h3 class="text-xs font-bold text-slate-800 uppercase tracking-wide">Datasets &amp; Sources</h3>
+              </div>
+              <!-- Table -->
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-[10px]">
+                  <thead>
+                    <tr class="border-b border-slate-200 text-slate-500 font-bold">
+                      <th class="py-1">Dataset</th>
+                      <th class="py-1 px-1">Resolution</th>
+                      <th class="py-1 px-1">Period</th>
+                      <th class="py-1">Purpose</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100 text-slate-700">
+                    <tr>
+                      <td class="py-1 font-semibold text-emerald-900">Landsat 5/7/8/9</td>
+                      <td class="py-1 px-1">30 m</td>
+                      <td class="py-1 px-1">2005 – 2026</td>
+                      <td class="py-1">NDVI, LST, NDBI, LULC</td>
+                    </tr>
+                    <tr>
+                      <td class="py-1 font-semibold text-emerald-900">Sentinel-2</td>
+                      <td class="py-1 px-1">10 – 20 m</td>
+                      <td class="py-1 px-1">2015 – 2026</td>
+                      <td class="py-1">Detailed vegetation &amp; LULC</td>
+                    </tr>
+                    <tr>
+                      <td class="py-1 font-semibold text-emerald-900">MODIS (LST)</td>
+                      <td class="py-1 px-1">1 km</td>
+                      <td class="py-1 px-1">2005 – 2026</td>
+                      <td class="py-1">Temperature time-series</td>
+                    </tr>
+                    <tr>
+                      <td class="py-1 font-semibold text-emerald-900">Population (Census)</td>
+                      <td class="py-1 px-1">-</td>
+                      <td class="py-1 px-1">2001 – 2021</td>
+                      <td class="py-1">Exposure &amp; vulnerability</td>
+                    </tr>
+                    <tr>
+                      <td class="py-1 font-semibold text-emerald-900">Smart Cities Mission</td>
+                      <td class="py-1 px-1">-</td>
+                      <td class="py-1 px-1">2015 – 2025</td>
+                      <td class="py-1">Greening interventions</td>
+                    </tr>
+                    <tr>
+                      <td class="py-1 font-semibold text-emerald-900">City Boundaries (OSM)</td>
+                      <td class="py-1 px-1">-</td>
+                      <td class="py-1 px-1">-</td>
+                      <td class="py-1">Study area &amp; extraction</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <!-- Card 2: Technology Stack -->
+          <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-xs flex flex-col justify-between"
+            data-purpose="technology-stack">
+            <div>
+              <div class="flex items-center gap-2 pb-2 mb-2 border-b border-slate-100">
+                <div
+                  class="w-6 h-6 rounded bg-emerald-100 text-emerald-800 flex items-center justify-center text-xs font-bold">
+                  <i class="fa-solid fa-laptop-code"></i>
+                </div>
+                <h3 class="text-xs font-bold text-slate-800 uppercase tracking-wide">Technology Stack</h3>
+              </div>
+              <!-- List of Technologies -->
+              <div class="space-y-2 text-[10px]">
+                <div class="flex items-start gap-2">
+                  <i class="fa-solid fa-earth-americas text-teal-600 mt-0.5 text-xs"></i>
+                  <div>
+                    <div class="font-bold text-slate-800">Google Earth Engine (GEE)</div>
+                    <div class="text-slate-500">Satellite data collection &amp; processing</div>
+                  </div>
+                </div>
+                <div class="flex items-start gap-2">
+                  <i class="fa-brands fa-python text-amber-600 mt-0.5 text-xs"></i>
+                  <div>
+                    <div class="font-bold text-slate-800">Python</div>
+                    <div class="text-slate-500">Data analysis, AI/ML models (RF, XGBoost, LSTM, K-Means, SHAP)</div>
+                  </div>
+                </div>
+                <div class="flex items-start gap-2">
+                  <i class="fa-solid fa-map text-emerald-600 mt-0.5 text-xs"></i>
+                  <div>
+                    <div class="font-bold text-slate-800">QGIS</div>
+                    <div class="text-slate-500">GIS mapping, spatial analysis &amp; validation</div>
+                  </div>
+                </div>
+                <div class="flex items-start gap-2">
+                  <i class="fa-solid fa-display text-red-500 mt-0.5 text-xs"></i>
+                  <div>
+                    <div class="font-bold text-slate-800">Streamlit</div>
+                    <div class="text-slate-500">Interactive web dashboard &amp; reporting</div>
+                  </div>
+                </div>
+                <div class="flex items-start gap-2">
+                  <i class="fa-solid fa-cubes text-blue-600 mt-0.5 text-xs"></i>
+                  <div>
+                    <div class="font-bold text-slate-800">Other Libraries</div>
+                    <div class="text-slate-500">scikit-learn, XGBoost, TensorFlow, SHAP, Rasterio, GeoPandas, Folium,
+                      Plotly</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Card 3: Implementation Timeline (10 Weeks) -->
+          <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-xs flex flex-col justify-between"
+            data-purpose="implementation-timeline-gantt">
+            <div>
+              <div class="flex items-center gap-2 pb-2 mb-2 border-b border-slate-100">
+                <div
+                  class="w-6 h-6 rounded bg-emerald-100 text-emerald-800 flex items-center justify-center text-xs font-bold">
+                  <i class="fa-solid fa-calendar-check"></i>
+                </div>
+                <h3 class="text-xs font-bold text-slate-800 uppercase tracking-wide">Implementation Timeline (10 Weeks)
+                </h3>
+              </div>
+              <!-- Gantt Matrix Table -->
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-[9px] border-collapse">
+                  <thead>
+                    <tr class="text-slate-400 font-bold border-b border-slate-200">
+                      <th class="py-0.5 pr-1">Week</th>
+                      <th class="py-0.5">Task</th>
+                      <th class="w-3 text-center">W1</th>
+                      <th class="w-3 text-center">W2</th>
+                      <th class="w-3 text-center">W3</th>
+                      <th class="w-3 text-center">W4</th>
+                      <th class="w-3 text-center">W5</th>
+                      <th class="w-3 text-center">W6</th>
+                      <th class="w-3 text-center">W7</th>
+                      <th class="w-3 text-center">W8</th>
+                      <th class="w-3 text-center">W9</th>
+                      <th class="w-3 text-center">W10</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100 text-slate-700">
+                    <tr>
+                      <td class="font-bold text-emerald-800 py-0.5">W1</td>
+                      <td class="truncate max-w-[90px]">Setup, data &amp; boundaries</td>
+                      <td class="bg-emerald-500 rounded-xs"></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td class="font-bold text-emerald-800 py-0.5">W2</td>
+                      <td class="truncate max-w-[90px]">Landsat preprocessing</td>
+                      <td></td>
+                      <td class="bg-emerald-500 rounded-xs"></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td class="font-bold text-emerald-800 py-0.5">W3</td>
+                      <td class="truncate max-w-[90px]">NDVI, LST, NDBI &amp; NDWI</td>
+                      <td></td>
+                      <td></td>
+                      <td class="bg-emerald-500 rounded-xs"></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td class="font-bold text-emerald-800 py-0.5">W4</td>
+                      <td class="truncate max-w-[90px]">LULC class. &amp; validation</td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td class="bg-emerald-500 rounded-xs"></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td class="font-bold text-emerald-800 py-0.5">W5</td>
+                      <td class="truncate max-w-[90px]">Green-space &amp; LST analysis</td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td class="bg-emerald-500 rounded-xs"></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td class="font-bold text-emerald-800 py-0.5">W6</td>
+                      <td class="truncate max-w-[90px]">Statistical analysis &amp; hotspots</td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td class="bg-emerald-500 rounded-xs"></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td class="font-bold text-emerald-800 py-0.5">W7</td>
+                      <td class="truncate max-w-[90px]">Random Forest &amp; XGBoost</td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td class="bg-emerald-500 rounded-xs"></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td class="font-bold text-emerald-800 py-0.5">W8</td>
+                      <td class="truncate max-w-[90px]">LSTM, K-Means &amp; SHAP</td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td class="bg-emerald-500 rounded-xs"></td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td class="font-bold text-emerald-800 py-0.5">W9</td>
+                      <td class="truncate max-w-[90px]">Policy eval &amp; dashboard</td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td class="bg-emerald-500 rounded-xs"></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td class="font-bold text-emerald-800 py-0.5">W10</td>
+                      <td class="truncate max-w-[90px]">Testing, report &amp; presentation</td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td class="bg-emerald-500 rounded-xs"></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <!-- Card 4: Final Deliverables -->
+          <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-xs flex flex-col justify-between"
+            data-purpose="final-deliverables-checklist">
+            <div>
+              <div class="flex items-center gap-2 pb-2 mb-2 border-b border-slate-100">
+                <div
+                  class="w-6 h-6 rounded bg-emerald-100 text-emerald-800 flex items-center justify-center text-xs font-bold">
+                  <i class="fa-solid fa-trophy"></i>
+                </div>
+                <h3 class="text-xs font-bold text-slate-800 uppercase tracking-wide">Final Deliverables</h3>
+              </div>
+              <!-- Deliverable List with Emerald Checkmarks -->
+              <ul class="space-y-1.5 text-[10px] text-slate-700">
+                <li class="flex items-start gap-1.5">
+                  <i class="fa-solid fa-check text-emerald-600 mt-0.5 font-bold"></i>
+                  <span>Interactive 9-step dashboard (web app)</span>
+                </li>
+                <li class="flex items-start gap-1.5">
+                  <i class="fa-solid fa-check text-emerald-600 mt-0.5 font-bold"></i>
+                  <span>Green-space change &amp; LST analysis maps</span>
+                </li>
+                <li class="flex items-start gap-1.5">
+                  <i class="fa-solid fa-check text-emerald-600 mt-0.5 font-bold"></i>
+                  <span>AI/ML model results &amp; predictions</span>
+                </li>
+                <li class="flex items-start gap-1.5">
+                  <i class="fa-solid fa-check text-emerald-600 mt-0.5 font-bold"></i>
+                  <span>Policy impact evaluation (Smart Cities Mission)</span>
+                </li>
+                <li class="flex items-start gap-1.5">
+                  <i class="fa-solid fa-check text-emerald-600 mt-0.5 font-bold"></i>
+                  <span>Downloadable reports (PDF, CSV, GeoTIFF)</span>
+                </li>
+                <li class="flex items-start gap-1.5">
+                  <i class="fa-solid fa-check text-emerald-600 mt-0.5 font-bold"></i>
+                  <span>Key insights &amp; actionable recommendations</span>
+                </li>
+                <li class="flex items-start gap-1.5">
+                  <i class="fa-solid fa-check text-emerald-600 mt-0.5 font-bold"></i>
+                  <span>Complete methodology &amp; documented workflow</span>
+                </li>
+                <li class="flex items-start gap-1.5">
+                  <i class="fa-solid fa-check text-emerald-600 mt-0.5 font-bold"></i>
+                  <span>Research paper &amp; final presentation</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+        <!-- END: Bottom4GridSection -->
+      </main>
+      <!-- END: ContentBody -->
+      <!-- BEGIN: Footer -->
+      <footer
+        class="bg-white border-t border-slate-200 px-6 py-2 text-center text-[10px] text-slate-400 font-medium flex items-center justify-between"
+        data-purpose="desktop-footer">
+        <div>Smart City Resilience Matrix • Spatio-Temporal Environmental Engine</div>
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center gap-1 text-emerald-600 font-semibold"><i
+              class="fa-solid fa-circle-check"></i> System Nominal</span>
+          <span>Version 3.4.1</span>
+        </div>
+      </footer>
+      <!-- END: Footer -->
+    </div>
+    <!-- END: MainContentArea -->
+  </div>
+  <!-- END: MainContainer -->
+  <!-- BEGIN: SimpleInteractivityScript -->
+  <script data-purpose="dropdown-and-view-toggles">
+    // Lightweight vanilla script for user interaction feedback
+    document.querySelectorAll('select').forEach(select => {
+      select.addEventListener('change', (e) => {
+        console.log(`Filter changed: ${e.target.value}`);
+      });
+    });
+  </script>
+  <!-- END: SimpleInteractivityScript -->
+  <script src="js/common.js?v=brand_v133"></script>
+  <script>
+    Auth.require();
+    const MAP = {
+      home: 'overview.html', 'spatial analysis': 'spatial.html', 'time-series': 'timeseries.html', 'ai/ml': 'ml.html',
+      'policy impact': 'policy.html', reports: 'reports.html', 'key insights': 'insights.html', workflow: 'workflow.html'
+    };
+    document.querySelectorAll('a[href="#"]').forEach(a => {
+      const k = a.textContent.trim().toLowerCase().replace(/\s*\(overview\)/, '').replace(/\s+/g, ' ');
+      const key = Object.keys(MAP).find(m => k.startsWith(m));
+      if (key) a.href = MAP[key];
+    });
+  </script>
+</body>
+
+<body
+  class="bg-slate-100 text-slate-800 antialiased min-h-screen flex flex-col font-sans select-none overflow-x-hidden">
+  <!-- BEGIN: MainContainer -->
+  <div class="flex flex-1 w-full min-h-screen">
+    <!-- BEGIN: LeftSidebar -->
+    <aside class="w-64 bg-[#03261d] text-white flex flex-col justify-between shrink-0 shadow-xl z-20"
+      data-purpose="sidebar-navigation">
+      <div>
+        <!-- Logo & Branding -->
+        <div class="px-5 py-4 border-b border-emerald-900/60 flex items-center gap-3">
+          <div
+            class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-300 flex items-center justify-center shadow-lg shadow-emerald-900/50">
+            <i class="fa-solid fa-tree-city text-white text-xl"></i>
+          </div>
+          <div>
+            <div class="text-base font-bold tracking-tight text-white flex items-center gap-1.5">
+              Smart City <span
+                class="bg-emerald-500/20 text-emerald-400 text-[10px] px-1.5 py-0.5 rounded border border-emerald-400/30">PRJ-20</span>
+            </div>
+            <p class="text-[10px] text-emerald-300/70 uppercase tracking-wider font-semibold">Resilience
+              Matrix</p>
+          </div>
+        </div>
+        <!-- Navigation Links -->
+        <nav class="p-3 space-y-1 text-xs font-medium">
+          <!-- Step 1 / Home -->
+          <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-emerald-100/80 hover:bg-emerald-900/50 hover:text-white transition-all group"
+            href="overview.html">
+            <i
+              class="fa-solid fa-house text-emerald-400 w-4 text-center group-hover:scale-110 transition-transform"></i>
+            <span>Home (Overview)</span>
+          </a>
+          <!-- Step 2 / Spatial Analysis -->
+          <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-emerald-100/80 hover:bg-emerald-900/50 hover:text-white transition-all group"
+            href="spatial.html">
+            <i class="fa-solid fa-leaf text-emerald-400 w-4 text-center group-hover:scale-110 transition-transform"></i>
+            <span>Green Space (Spatial)</span>
+          </a>
+          <!-- Step 3 / Time-Series Analysis -->
+          <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-emerald-100/80 hover:bg-emerald-900/50 hover:text-white transition-all group"
+            href="timeseries.html">
+            <i
+              class="fa-solid fa-temperature-half text-rose-400 w-4 text-center group-hover:scale-110 transition-transform"></i>
+            <span>Heat Analysis (Time Series)</span>
+          </a>
+          <!-- Step 4 / AI/ML Models -->
+          <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-emerald-100/80 hover:bg-emerald-900/50 hover:text-white transition-all group"
+            href="ml.html">
+            <i class="fa-solid fa-brain text-cyan-400 w-4 text-center group-hover:scale-110 transition-transform"></i>
+            <span>AI Predictions (ML)</span>
+          </a>
+          <!-- Step 5 / Policy Impact -->
+          <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-emerald-100/80 hover:bg-emerald-900/50 hover:text-white transition-all group"
+            href="policy.html">
+            <i
+              class="fa-solid fa-clipboard-check text-amber-400 w-4 text-center group-hover:scale-110 transition-transform"></i>
+            <span>Policy Impact</span>
+          </a>
+          <!-- Step 6 / Reports -->
+          <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-emerald-100/80 hover:bg-emerald-900/50 hover:text-white transition-all group"
+            href="reports.html">
+            <i
+              class="fa-solid fa-file-lines text-emerald-300 w-4 text-center group-hover:scale-110 transition-transform"></i>
+            <span>Reports &amp; Downloads</span>
+          </a>
+          <!-- Step 7 / Key Insights -->
+          <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-emerald-100/80 hover:bg-emerald-900/50 hover:text-white transition-all group"
+            href="insights.html">
+            <i
+              class="fa-solid fa-lightbulb text-yellow-300 w-4 text-center group-hover:scale-110 transition-transform"></i>
+            <span>Insights &amp; Recommendations</span>
+          </a>
+          <!-- Earth Engine -->
+          <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-emerald-100/80 hover:bg-emerald-900/50 hover:text-white transition-all group"
+            href="earthengine.html">
+            <i
+              class="fa-solid fa-earth-americas text-blue-400 w-4 text-center group-hover:scale-110 transition-transform"></i>
+            <span>Earth Engine (GEE)</span>
+          </a>
+          <!-- Step 8 / Workflow (Active Item) -->
+          <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-emerald-600 text-white font-semibold shadow-md relative"
+            href="workflow.html">
+            <div class="absolute -left-3 w-1.5 h-6 bg-emerald-300 rounded-r-full"></div>
+            <i class="fa-solid fa-diagram-project text-white w-4 text-center"></i>
+            <span>Workflow (Project flow)</span>
+          </a>
+        </nav>
+      </div>
+      <!-- Bottom Badge in Sidebar -->
+      <div class="p-4 border-t border-emerald-900/40">
+        <div
+          class="bg-gradient-to-b from-emerald-900/60 to-emerald-950/80 p-3.5 rounded-xl border border-emerald-700/30 text-center flex flex-col items-center">
+          <div
+            class="w-12 h-12 mb-2 rounded-full bg-emerald-800/60 border border-emerald-500/40 flex items-center justify-center">
+            <i class="fa-solid fa-seedling text-emerald-300 text-xl"></i>
+          </div>
+          <p class="text-xs font-semibold text-emerald-100 leading-snug">Greener Cities</p>
+          <p class="text-[11px] text-emerald-300/80">Healthier Communities</p>
+          <span class="text-[9px] mt-1 text-emerald-400/90 uppercase tracking-widest font-bold">A
+            Resilient
+            Future</span>
+        </div>
+      </div>
+    </aside>
+    <!-- END: LeftSidebar -->
+    <!-- BEGIN: MainContentArea -->
+    <div class="flex-1 flex flex-col min-w-0 bg-[#f4f7f6]">
+      <!-- BEGIN: TopHeader -->
+      <header
+        class="bg-white border-b border-slate-200 px-6 py-2.5 flex items-center justify-between shadow-sm relative z-10"
+        data-purpose="top-header">
+        <div class="flex items-center gap-4">
+          <div>
+            <div class="flex items-center gap-2.5">
+              <h1 class="text-lg font-bold text-slate-800 tracking-tight flex items-center gap-2">
+                <span>Smart City Resilience</span>
+                <span
+                  class="bg-emerald-600 text-white text-[11px] font-bold px-2 py-0.5 rounded tracking-wide">PRJ-20</span>
+              </h1>
+              <span
+                class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-100 text-emerald-800 border border-emerald-300">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse"></span>
+                Active System
+              </span>
+            </div>
+            <p class="text-[11px] text-slate-500 font-medium">Spatio-Temporal Dynamics of Green Spaces
+              and Urban Heat
+              Islands</p>
+          </div>
+        </div>
+        <!-- Right Side: City Banner Art & User Actions -->
+        <div class="flex items-center gap-5">
+          <!-- Illustration banner placeholder (Urban skyline graphic simulation) -->
+          <div
+            class="hidden lg:flex items-center gap-1 bg-gradient-to-r from-emerald-50/70 via-teal-50 to-blue-50/80 px-3 py-1 rounded-lg border border-slate-200/80">
+            <i class="fa-solid fa-city text-emerald-600 text-sm"></i>
+            <span class="text-[11px] font-semibold text-slate-600">GeoSpatial Engine v3.4</span>
+          </div>
+          <!-- Notification Bell -->
+          <div class="relative cursor-pointer">
+            <div
+              class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 hover:bg-slate-200 transition">
+              <i class="fa-regular fa-bell text-sm"></i>
+            </div>
+            <span
+              class="absolute -top-1 -right-1 w-4 h-4 bg-red-500 text-white text-[9px] font-bold rounded-full flex items-center justify-center border border-white">3</span>
+          </div>
+          <!-- User Profile -->
+          <div class="flex items-center gap-2.5 pl-2 border-l border-slate-200">
+            <div
+              class="w-8 h-8 rounded-full bg-teal-800 text-white flex items-center justify-center font-bold text-xs ring-2 ring-emerald-500/30">
+              <i class="fa-solid fa-user-tie"></i>
+            </div>
+            <div class="leading-tight">
+              <div class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Welcome,</div>
+              <div class="text-xs font-bold text-slate-700">Researcher</div>
+            </div>
+          </div>
+        </div>
+      </header>
+      <!-- END: TopHeader -->
+      <!-- BEGIN: SubHeaderControls -->
+      <section
+        class="bg-white/80 backdrop-blur border-b border-slate-200 px-6 py-2.5 flex flex-wrap items-center justify-between gap-4"
+        data-purpose="subheader-controls">
+        <!-- Title and description -->
+        <div class="flex items-center gap-3">
+          <div
+            class="w-9 h-9 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center text-base shadow-sm border border-emerald-300">
+            <i class="fa-solid fa-diagram-project"></i>
+          </div>
+          <div>
+            <h2 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+              Step 9: Overall Workflow <span class="text-xs text-slate-500 font-semibold">(Project
+                Flow)</span>
+            </h2>
+            <p class="text-[11px] text-slate-500">End-to-end process from data collection to insights
+              and decision support</p>
+          </div>
+        </div>
+        <!-- Filter View Controls -->
+        <div class="flex items-center gap-3">
+          <!-- Select City -->
+          <div
+            class="flex items-center bg-white border border-slate-200 rounded-md px-2.5 py-1 text-xs shadow-xs hover:border-emerald-500 transition">
+            <i class="fa-solid fa-location-dot text-emerald-700 mr-2 text-xs"></i>
+            <div class="text-left">
+              <span class="block text-[9px] font-bold text-slate-400 uppercase leading-none">Select
+                City</span>
+              <select
+                class="bg-transparent border-0 p-0 text-xs font-semibold text-slate-700 focus:ring-0 cursor-pointer pr-4">
+                <option>All Cities</option>
+                <option>Delhi NCR</option>
+                <option>Bengaluru</option>
+                <option>Mumbai</option>
+              </select>
+            </div>
+          </div>
+          <!-- Select Period -->
+          <div
+            class="flex items-center bg-white border border-slate-200 rounded-md px-2.5 py-1 text-xs shadow-xs hover:border-emerald-500 transition">
+            <i class="fa-solid fa-calendar-days text-emerald-700 mr-2 text-xs"></i>
+            <div class="text-left">
+              <span class="block text-[9px] font-bold text-slate-400 uppercase leading-none">Select
+                Period</span>
+              <select
+                class="bg-transparent border-0 p-0 text-xs font-semibold text-slate-700 focus:ring-0 cursor-pointer pr-4">
+                <option>2005 – 2026</option>
+                <option>2010 – 2020</option>
+                <option>2020 – 2026</option>
+              </select>
+            </div>
+          </div>
+          <!-- Select View -->
+          <div
+            class="flex items-center bg-white border border-slate-200 rounded-md px-2.5 py-1 text-xs shadow-xs hover:border-emerald-500 transition">
+            <i class="fa-solid fa-layer-group text-emerald-700 mr-2 text-xs"></i>
+            <div class="text-left">
+              <span class="block text-[9px] font-bold text-slate-400 uppercase leading-none">Select
+                View</span>
+              <select
+                class="bg-transparent border-0 p-0 text-xs font-semibold text-slate-700 focus:ring-0 cursor-pointer pr-4">
+                <option>Complete Workflow</option>
+                <option>Technical View</option>
+                <option>Executive Summary</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- END: SubHeaderControls -->
+      <!-- BEGIN: ContentBody -->
+      <main class="p-4 space-y-4 flex-1">
+        <!-- BEGIN: 7StageHighLevelFlowchart -->
+        <section class="bg-white rounded-xl p-3 border border-slate-200 shadow-xs" data-purpose="high-level-pipeline">
+          <div class="grid grid-cols-7 gap-2.5 items-stretch relative"
+            style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));">
+            <!-- Stage 1: Data Sources -->
+            <div
+              class="bg-blue-50/70 border border-blue-200 rounded-lg p-2.5 flex flex-col justify-between relative group hover:shadow-md transition">
+              <div class="bg-blue-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full text-center shadow-xs">
+                Data Sources
+              </div>
+              <div class="flex justify-center items-center my-2 text-blue-700 text-2xl gap-2">
+                <i class="fa-solid fa-satellite"></i>
+                <i class="fa-solid fa-database text-lg"></i>
+              </div>
+              <p class="text-[10px] font-medium text-slate-700 text-center leading-tight">
+                Satellite, Census, Policy, GIS Data
+              </p>
+              <div class="hidden xl:flex absolute -right-2 top-1/2 -translate-y-1/2 text-slate-400 z-10">
+                <i class="fa-solid fa-chevron-right text-xs"></i>
+              </div>
+            </div>
+            <!-- Stage 2: Preprocessing -->
+            <div
+              class="bg-emerald-50/70 border border-emerald-200 rounded-lg p-2.5 flex flex-col justify-between relative group hover:shadow-md transition">
+              <div
+                class="bg-emerald-700 text-white text-[10px] font-bold px-2 py-0.5 rounded-full text-center shadow-xs">
+                Preprocessing
+              </div>
+              <div class="flex justify-center items-center my-2 text-emerald-700 text-2xl">
+                <i class="fa-solid fa-gear"></i>
+              </div>
+              <p class="text-[10px] font-medium text-slate-700 text-center leading-tight">
+                Cloud Masking, Scaling, Clipping, Mosaicking
+              </p>
+              <div class="hidden xl:flex absolute -right-2 top-1/2 -translate-y-1/2 text-slate-400 z-10">
+                <i class="fa-solid fa-chevron-right text-xs"></i>
+              </div>
+            </div>
+            <!-- Stage 3: Index Generation -->
+            <div
+              class="bg-teal-50/70 border border-teal-200 rounded-lg p-2.5 flex flex-col justify-between relative group hover:shadow-md transition">
+              <div class="bg-teal-700 text-white text-[10px] font-bold px-2 py-0.5 rounded-full text-center shadow-xs">
+                Index Generation
+              </div>
+              <div class="flex justify-center items-center my-2 text-teal-700 text-2xl">
+                <i class="fa-solid fa-layer-group"></i>
+              </div>
+              <p class="text-[10px] font-medium text-slate-700 text-center leading-tight font-semibold">
+                NDVI, LST, NDBI, NDWI, LULC
+              </p>
+              <div class="hidden xl:flex absolute -right-2 top-1/2 -translate-y-1/2 text-slate-400 z-10">
+                <i class="fa-solid fa-chevron-right text-xs"></i>
+              </div>
+            </div>
+            <!-- Stage 4: Spatial & Temporal Analysis -->
+            <div
+              class="bg-lime-50/70 border border-lime-300 rounded-lg p-2.5 flex flex-col justify-between relative group hover:shadow-md transition">
+              <div
+                class="bg-lime-800 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full text-center shadow-xs">
+                Spatial &amp; Temporal Analysis
+              </div>
+              <div class="flex justify-center items-center my-2 text-lime-800 text-2xl">
+                <i class="fa-solid fa-chart-area"></i>
+              </div>
+              <p class="text-[10px] font-medium text-slate-700 text-center leading-tight">
+                Change Detection, Trends, Correlation, SUHI
+              </p>
+              <div class="hidden xl:flex absolute -right-2 top-1/2 -translate-y-1/2 text-slate-400 z-10">
+                <i class="fa-solid fa-chevron-right text-xs"></i>
+              </div>
+            </div>
+            <!-- Stage 5: AI/ML Modeling -->
+            <div
+              class="bg-purple-50/70 border border-purple-200 rounded-lg p-2.5 flex flex-col justify-between relative group hover:shadow-md transition">
+              <div
+                class="bg-purple-700 text-white text-[10px] font-bold px-2 py-0.5 rounded-full text-center shadow-xs">
+                AI/ML Modeling
+              </div>
+              <div class="flex justify-center items-center my-2 text-purple-700 text-2xl">
+                <i class="fa-solid fa-brain"></i>
+              </div>
+              <p class="text-[10px] font-medium text-slate-700 text-center leading-tight font-semibold">
+                RF, XGBoost, LSTM, K-Means, SHAP
+              </p>
+              <div class="hidden xl:flex absolute -right-2 top-1/2 -translate-y-1/2 text-slate-400 z-10">
+                <i class="fa-solid fa-chevron-right text-xs"></i>
+              </div>
+            </div>
+            <!-- Stage 6: Policy Evaluation -->
+            <div
+              class="bg-amber-50/70 border border-amber-200 rounded-lg p-2.5 flex flex-col justify-between relative group hover:shadow-md transition">
+              <div class="bg-amber-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full text-center shadow-xs">
+                Policy Evaluation
+              </div>
+              <div class="flex justify-center items-center my-2 text-amber-600 text-2xl">
+                <i class="fa-solid fa-clipboard-check"></i>
+              </div>
+              <p class="text-[10px] font-medium text-slate-700 text-center leading-tight">
+                Smart Cities Mission Interventions, DiD Analysis
+              </p>
+              <div class="hidden xl:flex absolute -right-2 top-1/2 -translate-y-1/2 text-slate-400 z-10">
+                <i class="fa-solid fa-chevron-right text-xs"></i>
+              </div>
+            </div>
+            <!-- Stage 7: Decision Support (Dashboard) -->
+            <div
+              class="bg-emerald-900/10 border border-emerald-500 rounded-lg p-2.5 flex flex-col justify-between relative group hover:shadow-md transition">
+              <div
+                class="bg-emerald-800 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full text-center shadow-xs">
+                Decision Support (Dashboard)
+              </div>
+              <div class="flex justify-center items-center my-2 text-emerald-800 text-2xl">
+                <i class="fa-solid fa-chart-column"></i>
+              </div>
+              <p class="text-[10px] font-medium text-slate-700 text-center leading-tight font-medium">
+                Interactive Maps, Reports, Insights, Recommendations
+              </p>
+            </div>
+          </div>
+        </section>
+        <!-- END: 7StageHighLevelFlowchart -->
+        <!-- BEGIN: MiddleSection (Detailed 9-Step + System Architecture) -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <!-- Left Card: Detailed 9-Step Project Workflow (60% width) -->
+          <div
+            class="lg:col-span-7 bg-white rounded-xl border border-slate-200 p-3.5 shadow-xs flex flex-col justify-between"
+            data-purpose="detailed-workflow-steps">
+            <div class="flex items-center gap-2 pb-2.5 border-b border-slate-100">
+              <div
+                class="w-6 h-6 rounded bg-emerald-100 text-emerald-800 flex items-center justify-center text-xs font-bold">
+                <i class="fa-solid fa-bars-staggered"></i>
+              </div>
+              <h3 class="text-xs font-bold text-slate-800 uppercase tracking-wide">Detailed 9-Step
+                Project Workflow</h3>
+            </div>
+            <!-- 9 Steps Grid Container -->
+            <div class="grid grid-cols-9 gap-1.5 pt-3"
+              style="display: grid; grid-template-columns: repeat(9, minmax(0, 1fr));">
+              <!-- Step 1: Login -->
+              <a href="login.html"
+                class="flex flex-col items-center text-center p-1.5 rounded-lg border border-slate-100 hover:border-emerald-300 bg-slate-50/50 hover:bg-emerald-50/30 transition cursor-pointer group">
+                <span
+                  class="w-5 h-5 rounded-full bg-teal-600 text-white text-[10px] font-bold flex items-center justify-center mb-1 group-hover:scale-110 transition-transform">1</span>
+                <i class="fa-solid fa-user-lock text-teal-600 text-sm mb-1"></i>
+                <div class="text-[10px] font-bold text-slate-800">Login</div>
+                <div class="text-[9px] text-slate-500 leading-tight mt-1">User auth &amp; access</div>
+              </a>
+              <!-- Step 2: Home -->
+              <a href="overview.html"
+                class="flex flex-col items-center text-center p-1.5 rounded-lg border border-slate-100 hover:border-emerald-300 bg-slate-50/50 hover:bg-emerald-50/30 transition cursor-pointer group">
+                <span
+                  class="w-5 h-5 rounded-full bg-emerald-600 text-white text-[10px] font-bold flex items-center justify-center mb-1 group-hover:scale-110 transition-transform">2</span>
+                <i class="fa-solid fa-house-chimney text-emerald-600 text-sm mb-1"></i>
+                <div class="text-[10px] font-bold text-slate-800">Home</div>
+                <div class="text-[9px] text-slate-500 leading-tight mt-1">Project overview</div>
+              </a>
+              <!-- Step 3: Spatial Analysis -->
+              <a href="spatial.html"
+                class="flex flex-col items-center text-center p-1.5 rounded-lg border border-slate-100 hover:border-emerald-300 bg-slate-50/50 hover:bg-emerald-50/30 transition cursor-pointer group">
+                <span
+                  class="w-5 h-5 rounded-full bg-cyan-700 text-white text-[10px] font-bold flex items-center justify-center mb-1 group-hover:scale-110 transition-transform">3</span>
+                <i class="fa-solid fa-map-location-dot text-cyan-700 text-sm mb-1"></i>
+                <div class="text-[10px] font-bold text-slate-800">Spatial</div>
+                <div class="text-[9px] text-slate-500 leading-tight mt-1">NDVI, LST, LULC</div>
+              </a>
+              <!-- Step 4: Time-Series -->
+              <a href="timeseries.html"
+                class="flex flex-col items-center text-center p-1.5 rounded-lg border border-slate-100 hover:border-emerald-300 bg-slate-50/50 hover:bg-emerald-50/30 transition cursor-pointer group">
+                <span
+                  class="w-5 h-5 rounded-full bg-green-700 text-white text-[10px] font-bold flex items-center justify-center mb-1 group-hover:scale-110 transition-transform">4</span>
+                <i class="fa-solid fa-chart-line text-green-700 text-sm mb-1"></i>
+                <div class="text-[10px] font-bold text-slate-800">Time-Series</div>
+                <div class="text-[9px] text-slate-500 leading-tight mt-1">Trends &amp; change</div>
+              </a>
+              <!-- Step 5: AI/ML Models -->
+              <a href="ml.html"
+                class="flex flex-col items-center text-center p-1.5 rounded-lg border border-slate-100 hover:border-emerald-300 bg-slate-50/50 hover:bg-emerald-50/30 transition cursor-pointer group">
+                <span
+                  class="w-5 h-5 rounded-full bg-purple-700 text-white text-[10px] font-bold flex items-center justify-center mb-1 group-hover:scale-110 transition-transform">5</span>
+                <i class="fa-solid fa-brain text-purple-700 text-sm mb-1"></i>
+                <div class="text-[10px] font-bold text-slate-800">AI / ML</div>
+                <div class="text-[9px] text-slate-500 leading-tight mt-1">RF &amp; XGBoost</div>
+              </a>
+              <!-- Step 6: Policy & Interventions -->
+              <a href="policy.html"
+                class="flex flex-col items-center text-center p-1.5 rounded-lg border border-slate-100 hover:border-emerald-300 bg-slate-50/50 hover:bg-emerald-50/30 transition cursor-pointer group">
+                <span
+                  class="w-5 h-5 rounded-full bg-emerald-700 text-white text-[10px] font-bold flex items-center justify-center mb-1 group-hover:scale-110 transition-transform">6</span>
+                <i class="fa-solid fa-leaf text-emerald-700 text-sm mb-1"></i>
+                <div class="text-[10px] font-bold text-slate-800">Policy</div>
+                <div class="text-[9px] text-slate-500 leading-tight mt-1">Greening impact</div>
+              </a>
+              <!-- Step 7: Reports -->
+              <a href="reports.html"
+                class="flex flex-col items-center text-center p-1.5 rounded-lg border border-slate-100 hover:border-emerald-300 bg-slate-50/50 hover:bg-emerald-50/30 transition cursor-pointer group">
+                <span
+                  class="w-5 h-5 rounded-full bg-blue-700 text-white text-[10px] font-bold flex items-center justify-center mb-1 group-hover:scale-110 transition-transform">7</span>
+                <i class="fa-solid fa-file-arrow-down text-blue-700 text-sm mb-1"></i>
+                <div class="text-[10px] font-bold text-slate-800">Reports</div>
+                <div class="text-[9px] text-slate-500 leading-tight mt-1">PDF, CSV, JSON</div>
+              </a>
+              <!-- Step 8: Key Insights -->
+              <a href="insights.html"
+                class="flex flex-col items-center text-center p-1.5 rounded-lg border border-slate-100 hover:border-emerald-300 bg-slate-50/50 hover:bg-emerald-50/30 transition cursor-pointer group">
+                <span
+                  class="w-5 h-5 rounded-full bg-amber-600 text-white text-[10px] font-bold flex items-center justify-center mb-1 group-hover:scale-110 transition-transform">8</span>
+                <i class="fa-regular fa-lightbulb text-amber-600 text-sm mb-1"></i>
+                <div class="text-[10px] font-bold text-slate-800">Insights</div>
+                <div class="text-[9px] text-slate-500 leading-tight mt-1">Key findings</div>
+              </a>
+              <!-- Step 9: Workflow (Highlighted Active) -->
+              <a href="workflow.html"
+                class="flex flex-col items-center text-center p-1.5 rounded-lg border-2 border-emerald-500 bg-emerald-50/80 shadow-xs cursor-pointer">
+                <span
+                  class="w-5 h-5 rounded-full bg-emerald-800 text-white text-[10px] font-bold flex items-center justify-center mb-1">9</span>
+                <i class="fa-solid fa-diagram-project text-emerald-800 text-sm mb-1"></i>
+                <div class="text-[10px] font-extrabold text-emerald-950">Workflow</div>
+                <div class="text-[9px] text-emerald-900 leading-tight mt-1 font-medium">Methodology
+                </div>
+              </a>
+            </div>
+          </div>
+          <!-- Right Card: System Architecture (40% width) -->
+          <div
+            class="lg:col-span-5 bg-white rounded-xl border border-slate-200 p-3.5 shadow-xs flex flex-col justify-between"
+            data-purpose="system-architecture-flow">
+            <div class="flex items-center gap-2 pb-2.5 border-b border-slate-100">
+              <div
+                class="w-6 h-6 rounded bg-emerald-100 text-emerald-800 flex items-center justify-center text-xs font-bold">
+                <i class="fa-solid fa-cubes-stacked"></i>
+              </div>
+              <h3 class="text-xs font-bold text-slate-800 uppercase tracking-wide">System Architecture
+              </h3>
+            </div>
+            <!-- 3-Tier Multi-column Pipeline -->
+            <div class="grid grid-cols-3 gap-2 pt-2.5 items-center">
+              <!-- Tier 1: Input Data -->
+              <div class="space-y-1.5">
+                <div class="p-1.5 rounded border border-blue-200 bg-blue-50/50 flex items-center gap-1.5">
+                  <i class="fa-solid fa-satellite text-blue-700 text-xs"></i>
+                  <span class="text-[10px] font-semibold text-slate-700 leading-none">Landsat/Sentinel/MODIS</span>
+                </div>
+                <div class="p-1.5 rounded border border-blue-200 bg-blue-50/50 flex items-center gap-1.5">
+                  <i class="fa-solid fa-users text-blue-700 text-xs"></i>
+                  <span class="text-[10px] font-semibold text-slate-700 leading-none">Census &amp;
+                    Population</span>
+                </div>
+                <div class="p-1.5 rounded border border-blue-200 bg-blue-50/50 flex items-center gap-1.5">
+                  <i class="fa-solid fa-file-shield text-blue-700 text-xs"></i>
+                  <span class="text-[10px] font-semibold text-slate-700 leading-none">Smart Cities
+                    Policy</span>
+                </div>
+                <div class="p-1.5 rounded border border-blue-200 bg-blue-50/50 flex items-center gap-1.5">
+                  <i class="fa-solid fa-map-pin text-blue-700 text-xs"></i>
+                  <span class="text-[10px] font-semibold text-slate-700 leading-none">City Boundaries
+                    (GIS)</span>
+                </div>
+              </div>
+              <!-- Tier 2: Processing & Analysis -->
+              <div class="space-y-1.5 relative border-l border-r border-slate-200 px-2">
+                <div class="text-[9px] font-bold text-center text-slate-500 uppercase tracking-wider mb-1">
+                  Processing &amp; Analysis</div>
+                <div class="p-1.5 rounded border border-teal-200 bg-teal-50/70 flex items-center gap-1.5">
+                  <i class="fa-solid fa-globe text-teal-700 text-xs"></i>
+                  <div>
+                    <div class="text-[10px] font-bold text-slate-800 leading-none">Google Earth Engine
+                    </div>
+                    <div class="text-[8px] text-slate-500">(Satellite Processing)</div>
+                  </div>
+                </div>
+                <div class="p-1.5 rounded border border-teal-200 bg-teal-50/70 flex items-center gap-1.5">
+                  <i class="fa-brands fa-python text-yellow-600 text-xs"></i>
+                  <div>
+                    <div class="text-[10px] font-bold text-slate-800 leading-none">Python (AI/ML &amp;
+                      Analysis)</div>
+                  </div>
+                </div>
+                <div class="p-1.5 rounded border border-teal-200 bg-teal-50/70 flex items-center gap-1.5">
+                  <i class="fa-solid fa-draw-polygon text-emerald-700 text-xs"></i>
+                  <div>
+                    <div class="text-[10px] font-bold text-slate-800 leading-none">GIS / QGIS (Spatial
+                      Analysis)</div>
+                  </div>
+                </div>
+              </div>
+              <!-- Tier 3: Output & Application -->
+              <div class="space-y-1.5">
+                <div class="text-[9px] font-bold text-center text-purple-700 uppercase tracking-wider mb-1">
+                  Output &amp; Application</div>
+                <div class="p-1.5 rounded border border-purple-200 bg-purple-50/70 flex items-center gap-1.5">
+                  <i class="fa-solid fa-tv text-purple-700 text-xs"></i>
+                  <span class="text-[10px] font-bold text-slate-800 leading-none">Interactive Dashboard
+                    (Streamlit)</span>
+                </div>
+                <div class="p-1.5 rounded border border-purple-200 bg-purple-50/70 flex items-center gap-1.5">
+                  <i class="fa-solid fa-map text-purple-700 text-xs"></i>
+                  <span class="text-[10px] font-semibold text-slate-700 leading-none">Maps &amp;
+                    Visualizations</span>
+                </div>
+                <div class="p-1.5 rounded border border-purple-200 bg-purple-50/70 flex items-center gap-1.5">
+                  <i class="fa-solid fa-file-export text-purple-700 text-xs"></i>
+                  <span class="text-[10px] font-semibold text-slate-700 leading-none">Reports &amp; Data
+                    Exports</span>
+                </div>
+                <div class="p-1.5 rounded border border-purple-200 bg-purple-50/70 flex items-center gap-1.5">
+                  <i class="fa-solid fa-bullhorn text-purple-700 text-xs"></i>
+                  <span class="text-[10px] font-semibold text-slate-700 leading-none">Policy
+                    Recommendations</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- END: MiddleSection -->
+        <!-- BEGIN: Bottom4GridSection -->
+        <section class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+          <!-- Card 1: Datasets & Sources -->
+          <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-xs flex flex-col justify-between"
+            data-purpose="datasets-table">
+            <div>
+              <div class="flex items-center gap-2 pb-2 mb-2 border-b border-slate-100">
+                <div
+                  class="w-6 h-6 rounded bg-emerald-100 text-emerald-800 flex items-center justify-center text-xs font-bold">
+                  <i class="fa-solid fa-database"></i>
+                </div>
+                <h3 class="text-xs font-bold text-slate-800 uppercase tracking-wide">Datasets &amp;
+                  Sources</h3>
+              </div>
+              <!-- Table -->
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-[10px]">
+                  <thead>
+                    <tr class="border-b border-slate-200 text-slate-500 font-bold">
+                      <th class="py-1">Dataset</th>
+                      <th class="py-1 px-1">Resolution</th>
+                      <th class="py-1 px-1">Period</th>
+                      <th class="py-1">Purpose</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100 text-slate-700">
+                    <tr>
+                      <td class="py-1 font-semibold text-emerald-900">Landsat 5/7/8/9</td>
+                      <td class="py-1 px-1">30 m</td>
+                      <td class="py-1 px-1">2005 – 2026</td>
+                      <td class="py-1">NDVI, LST, NDBI, LULC</td>
+                    </tr>
+                    <tr>
+                      <td class="py-1 font-semibold text-emerald-900">Sentinel-2</td>
+                      <td class="py-1 px-1">10 – 20 m</td>
+                      <td class="py-1 px-1">2015 – 2026</td>
+                      <td class="py-1">Detailed vegetation &amp; LULC</td>
+                    </tr>
+                    <tr>
+                      <td class="py-1 font-semibold text-emerald-900">MODIS (LST)</td>
+                      <td class="py-1 px-1">1 km</td>
+                      <td class="py-1 px-1">2005 – 2026</td>
+                      <td class="py-1">Temperature time-series</td>
+                    </tr>
+                    <tr>
+                      <td class="py-1 font-semibold text-emerald-900">Population (Census)</td>
+                      <td class="py-1 px-1">-</td>
+                      <td class="py-1 px-1">2001 – 2021</td>
+                      <td class="py-1">Exposure &amp; vulnerability</td>
+                    </tr>
+                    <tr>
+                      <td class="py-1 font-semibold text-emerald-900">Smart Cities Mission</td>
+                      <td class="py-1 px-1">-</td>
+                      <td class="py-1 px-1">2015 – 2025</td>
+                      <td class="py-1">Greening interventions</td>
+                    </tr>
+                    <tr>
+                      <td class="py-1 font-semibold text-emerald-900">City Boundaries (OSM)</td>
+                      <td class="py-1 px-1">-</td>
+                      <td class="py-1 px-1">-</td>
+                      <td class="py-1">Study area &amp; extraction</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <!-- Card 2: Technology Stack -->
+          <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-xs flex flex-col justify-between"
+            data-purpose="technology-stack">
+            <div>
+              <div class="flex items-center gap-2 pb-2 mb-2 border-b border-slate-100">
+                <div
+                  class="w-6 h-6 rounded bg-emerald-100 text-emerald-800 flex items-center justify-center text-xs font-bold">
+                  <i class="fa-solid fa-laptop-code"></i>
+                </div>
+                <h3 class="text-xs font-bold text-slate-800 uppercase tracking-wide">Technology Stack
+                </h3>
+              </div>
+              <!-- List of Technologies -->
+              <div class="space-y-2 text-[10px]">
+                <div class="flex items-start gap-2">
+                  <i class="fa-solid fa-earth-americas text-teal-600 mt-0.5 text-xs"></i>
+                  <div>
+                    <div class="font-bold text-slate-800">Google Earth Engine (GEE)</div>
+                    <div class="text-slate-500">Satellite data collection &amp; processing</div>
+                  </div>
+                </div>
+                <div class="flex items-start gap-2">
+                  <i class="fa-brands fa-python text-amber-600 mt-0.5 text-xs"></i>
+                  <div>
+                    <div class="font-bold text-slate-800">Python</div>
+                    <div class="text-slate-500">Data analysis, AI/ML models (RF, XGBoost, LSTM, K-Means,
+                      SHAP)</div>
+                  </div>
+                </div>
+                <div class="flex items-start gap-2">
+                  <i class="fa-solid fa-map text-emerald-600 mt-0.5 text-xs"></i>
+                  <div>
+                    <div class="font-bold text-slate-800">QGIS</div>
+                    <div class="text-slate-500">GIS mapping, spatial analysis &amp; validation</div>
+                  </div>
+                </div>
+                <div class="flex items-start gap-2">
+                  <i class="fa-solid fa-display text-red-500 mt-0.5 text-xs"></i>
+                  <div>
+                    <div class="font-bold text-slate-800">Streamlit</div>
+                    <div class="text-slate-500">Interactive web dashboard &amp; reporting</div>
+                  </div>
+                </div>
+                <div class="flex items-start gap-2">
+                  <i class="fa-solid fa-cubes text-blue-600 mt-0.5 text-xs"></i>
+                  <div>
+                    <div class="font-bold text-slate-800">Other Libraries</div>
+                    <div class="text-slate-500">scikit-learn, XGBoost, TensorFlow, SHAP, Rasterio,
+                      GeoPandas, Folium, Plotly</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Card 3: Implementation Timeline (10 Weeks) -->
+          <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-xs flex flex-col justify-between"
+            data-purpose="implementation-timeline-gantt">
+            <div>
+              <div class="flex items-center gap-2 pb-2 mb-2 border-b border-slate-100">
+                <div
+                  class="w-6 h-6 rounded bg-emerald-100 text-emerald-800 flex items-center justify-center text-xs font-bold">
+                  <i class="fa-solid fa-calendar-check"></i>
+                </div>
+                <h3 class="text-xs font-bold text-slate-800 uppercase tracking-wide">Implementation
+                  Timeline (10 Weeks)</h3>
+              </div>
+              <!-- Gantt Matrix Table -->
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-[9px] border-collapse">
+                  <thead>
+                    <tr class="text-slate-400 font-bold border-b border-slate-200">
+                      <th class="py-0.5 pr-1">Week</th>
+                      <th class="py-0.5">Task</th>
+                      <th class="w-3 text-center">W1</th>
+                      <th class="w-3 text-center">W2</th>
+                      <th class="w-3 text-center">W3</th>
+                      <th class="w-3 text-center">W4</th>
+                      <th class="w-3 text-center">W5</th>
+                      <th class="w-3 text-center">W6</th>
+                      <th class="w-3 text-center">W7</th>
+                      <th class="w-3 text-center">W8</th>
+                      <th class="w-3 text-center">W9</th>
+                      <th class="w-3 text-center">W10</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100 text-slate-700">
+                    <tr>
+                      <td class="font-bold text-emerald-800 py-0.5">W1</td>
+                      <td class="truncate max-w-[90px]">Setup, data &amp; boundaries</td>
+                      <td class="bg-emerald-500 rounded-xs"></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td class="font-bold text-emerald-800 py-0.5">W2</td>
+                      <td class="truncate max-w-[90px]">Landsat preprocessing</td>
+                      <td></td>
+                      <td class="bg-emerald-500 rounded-xs"></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td class="font-bold text-emerald-800 py-0.5">W3</td>
+                      <td class="truncate max-w-[90px]">NDVI, LST, NDBI &amp; NDWI</td>
+                      <td></td>
+                      <td></td>
+                      <td class="bg-emerald-500 rounded-xs"></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td class="font-bold text-emerald-800 py-0.5">W4</td>
+                      <td class="truncate max-w-[90px]">LULC class. &amp; validation</td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td class="bg-emerald-500 rounded-xs"></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td class="font-bold text-emerald-800 py-0.5">W5</td>
+                      <td class="truncate max-w-[90px]">Green-space &amp; LST analysis</td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td class="bg-emerald-500 rounded-xs"></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td class="font-bold text-emerald-800 py-0.5">W6</td>
+                      <td class="truncate max-w-[90px]">Statistical analysis &amp; hotspots</td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td class="bg-emerald-500 rounded-xs"></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td class="font-bold text-emerald-800 py-0.5">W7</td>
+                      <td class="truncate max-w-[90px]">Random Forest &amp; XGBoost</td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td class="bg-emerald-500 rounded-xs"></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td class="font-bold text-emerald-800 py-0.5">W8</td>
+                      <td class="truncate max-w-[90px]">LSTM, K-Means &amp; SHAP</td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td class="bg-emerald-500 rounded-xs"></td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td class="font-bold text-emerald-800 py-0.5">W9</td>
+                      <td class="truncate max-w-[90px]">Policy eval &amp; dashboard</td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td class="bg-emerald-500 rounded-xs"></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td class="font-bold text-emerald-800 py-0.5">W10</td>
+                      <td class="truncate max-w-[90px]">Testing, report &amp; presentation</td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td class="bg-emerald-500 rounded-xs"></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <!-- Card 4: Final Deliverables -->
+          <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-xs flex flex-col justify-between"
+            data-purpose="final-deliverables-checklist">
+            <div>
+              <div class="flex items-center gap-2 pb-2 mb-2 border-b border-slate-100">
+                <div
+                  class="w-6 h-6 rounded bg-emerald-100 text-emerald-800 flex items-center justify-center text-xs font-bold">
+                  <i class="fa-solid fa-trophy"></i>
+                </div>
+                <h3 class="text-xs font-bold text-slate-800 uppercase tracking-wide">Final Deliverables
+                </h3>
+              </div>
+              <!-- Deliverable List with Emerald Checkmarks -->
+              <ul class="space-y-1.5 text-[10px] text-slate-700">
+                <li class="flex items-start gap-1.5">
+                  <i class="fa-solid fa-check text-emerald-600 mt-0.5 font-bold"></i>
+                  <span>Interactive 9-step dashboard (web app)</span>
+                </li>
+                <li class="flex items-start gap-1.5">
+                  <i class="fa-solid fa-check text-emerald-600 mt-0.5 font-bold"></i>
+                  <span>Green-space change &amp; LST analysis maps</span>
+                </li>
+                <li class="flex items-start gap-1.5">
+                  <i class="fa-solid fa-check text-emerald-600 mt-0.5 font-bold"></i>
+                  <span>AI/ML model results &amp; predictions</span>
+                </li>
+                <li class="flex items-start gap-1.5">
+                  <i class="fa-solid fa-check text-emerald-600 mt-0.5 font-bold"></i>
+                  <span>Policy impact evaluation (Smart Cities Mission)</span>
+                </li>
+                <li class="flex items-start gap-1.5">
+                  <i class="fa-solid fa-check text-emerald-600 mt-0.5 font-bold"></i>
+                  <span>Downloadable reports (PDF, CSV, GeoTIFF)</span>
+                </li>
+                <li class="flex items-start gap-1.5">
+                  <i class="fa-solid fa-check text-emerald-600 mt-0.5 font-bold"></i>
+                  <span>Key insights &amp; actionable recommendations</span>
+                </li>
+                <li class="flex items-start gap-1.5">
+                  <i class="fa-solid fa-check text-emerald-600 mt-0.5 font-bold"></i>
+                  <span>Complete methodology &amp; documented workflow</span>
+                </li>
+                <li class="flex items-start gap-1.5">
+                  <i class="fa-solid fa-check text-emerald-600 mt-0.5 font-bold"></i>
+                  <span>Research paper &amp; final presentation</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+        <!-- END: Bottom4GridSection -->
+      </main>
+      <!-- END: ContentBody -->
+      <!-- BEGIN: Footer -->
+      <footer
+        class="bg-white border-t border-slate-200 px-6 py-2 text-center text-[10px] text-slate-400 font-medium flex items-center justify-between"
+        data-purpose="desktop-footer">
+        <div>Smart City Resilience Matrix • Spatio-Temporal Environmental Engine</div>
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center gap-1 text-emerald-600 font-semibold"><i
+              class="fa-solid fa-circle-check"></i> System Nominal</span>
+          <span>Version 3.4.1</span>
+        </div>
+      </footer>
+      <!-- END: Footer -->
+    </div>
+    <!-- END: MainContentArea -->
+  </div>
+  <!-- END: MainContainer -->
+  <!-- BEGIN: SimpleInteractivityScript -->
+  <script data-purpose="dropdown-and-view-toggles">
+    // Lightweight vanilla script for user interaction feedback
+    document.querySelectorAll('select').forEach(select => {
+      select.addEventListener('change', (e) => {
+        console.log(`Filter changed: ${e.target.value}`);
+      });
+    });
+  </script>
+  <!-- END: SimpleInteractivityScript -->
+  <script src="js/common.js?v=brand_v133"></script>
+  <script>
+    Auth.require();
+    const MAP = {
+      home: 'overview.html', 'spatial analysis': 'spatial.html', 'time-series': 'timeseries.html', 'ai/ml': 'ml.html',
+      'policy impact': 'policy.html', reports: 'reports.html', 'key insights': 'insights.html', workflow: 'workflow.html'
+    };
+    document.querySelectorAll('a[href="#"]').forEach(a => {
+      const k = a.textContent.trim().toLowerCase().replace(/\s*\(overview\)/, '').replace(/\s+/g, ' ');
+      const key = Object.keys(MAP).find(m => k.startsWith(m));
+      if (key) a.href = MAP[key];
+    });
+  </script>
+</body>
+
+</html>

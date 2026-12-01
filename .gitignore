@@ -1,0 +1,10 @@
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+*.db
+models/trained/*.joblib
+reports/generated/*
+data/raw/landsat/**/*.tif
+data/features/*.csv
+.venv/

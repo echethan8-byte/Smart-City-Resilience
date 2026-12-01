@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Desktop - Step 1: Login Portal</title>
+  <link rel="stylesheet" href="assets/vendor/tailwind.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css" />
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f1f7f4;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col justify-between text-slate-800 antialiased selection:bg-emerald-200">
+
+  <!-- Top Global Header -->
+  <header
+    class="w-full bg-white border-b border-emerald-100/80 px-8 py-3.5 flex items-center justify-between shadow-sm">
+    <div class="flex items-center space-x-3.5">
+      <!-- Brand Icon -->
+      <div
+        class="w-10 h-10 rounded-xl bg-emerald-600 flex items-center justify-center text-white shadow-md shadow-emerald-700/20">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          <path d="M12 8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" />
+        </svg>
+      </div>
+      <div>
+        <div class="flex items-center space-x-2.5">
+          <span class="text-xl font-extrabold tracking-tight text-slate-900">Smart City Resilience</span>
+          <span
+            class="bg-emerald-800 text-white text-xs font-bold px-2.5 py-0.5 rounded-full tracking-wider uppercase">PRJ-20</span>
+        </div>
+        <p class="text-xs font-medium text-slate-500 tracking-normal">Spatio-Temporal Dynamics of Green Spaces and Urban
+          Heat Islands</p>
+      </div>
+    </div>
+
+    <!-- Skyline Art / Portal Tag -->
+    <div
+      class="hidden md:flex items-center space-x-3 bg-emerald-50/70 border border-emerald-100 px-3.5 py-1.5 rounded-full text-emerald-800 text-xs font-semibold">
+      <svg class="w-4 h-4 text-emerald-600" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+      </svg>
+      <span>Urban Ecological Intelligence Portal</span>
+      <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+    </div>
+  </header>
+
+  <!-- Main Hero & Login Container -->
+  <main class="flex-1 flex items-center justify-center p-6 md:p-10">
+    <div
+      class="w-full max-w-[1380px] rounded-3xl p-2.5 bg-gradient-to-br from-emerald-500/30 via-teal-500/20 to-emerald-700/30 shadow-2xl backdrop-blur-sm">
+      <div
+        class="relative w-full rounded-[22px] overflow-hidden shadow-inner border border-white/60 min-h-[640px] flex flex-col justify-between">
+
+        <!-- Pure Nature + City Background Image (Zero double-card artifacts) -->
+        <img src="assets/images/hero.png" alt="City Park Lake and Skyline"
+          class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none" />
+
+        <!-- Balanced overlay gradients to guarantee contrast -->
+        <div
+          class="absolute inset-0 bg-gradient-to-r from-emerald-950/85 via-emerald-900/40 to-transparent pointer-events-none">
+        </div>
+        <div
+          class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-slate-900/30 pointer-events-none">
+        </div>
+
+        <!-- Content Grid (Left Branding & 4 Pillars, Right Login Card) -->
+        <div class="relative z-10 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center p-8 lg:p-12">
+
+          <!-- Left Column: Branding and Domain Pillars -->
+          <div class="lg:col-span-7 flex flex-col justify-between h-full space-y-8 text-white">
+            <div class="space-y-4 max-w-xl">
+              <!-- Futuristic 3D Icon Badge -->
+              <div
+                class="inline-flex items-center space-x-3 bg-white/15 backdrop-blur-md px-4 py-2 rounded-2xl border border-white/30 shadow-lg">
+                <div
+                  class="w-10 h-10 rounded-xl bg-emerald-400 text-slate-950 flex items-center justify-center font-bold text-lg shadow">
+                  <i class="fa-solid fa-seedling"></i>
+                </div>
+                <div class="flex flex-col">
+                  <span class="text-xs uppercase font-extrabold tracking-widest text-emerald-200">National
+                    Initiative</span>
+                  <span class="text-sm font-semibold tracking-wide text-white">Smart Cities Mission • MoHUA</span>
+                </div>
+              </div>
+
+              <!-- Big Bold Branding Typography -->
+              <h1
+                class="text-4xl lg:text-5xl xl:text-6xl font-black tracking-tight leading-[1.1] drop-shadow-md text-white">
+                Smart City<br />
+                <span class="text-emerald-300">Resilience</span>
+              </h1>
+
+              <div
+                class="inline-block bg-emerald-600/90 text-white font-black text-sm px-4 py-1 rounded-full uppercase tracking-wider border border-emerald-300/40 shadow-sm">
+                PRJ-20
+              </div>
+
+              <p class="text-base lg:text-lg text-emerald-50/95 font-medium leading-relaxed drop-shadow max-w-lg">
+                Spatio-Temporal Dynamics of Green Spaces and Urban Heat Islands across Metropolitan Indian Cities.
+              </p>
+            </div>
+
+            <!-- 4 Domain Analysis Feature Badges -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 pt-4">
+              <!-- Feature 1 -->
+              <div
+                class="flex flex-col items-center text-center p-3 rounded-2xl bg-white/15 backdrop-blur-md border border-white/25 shadow hover:bg-white/20 transition-all duration-200">
+                <div
+                  class="w-12 h-12 rounded-full bg-emerald-600/80 border-2 border-white/80 flex items-center justify-center text-white text-lg mb-2 shadow-inner">
+                  <i class="fa-solid fa-leaf"></i>
+                </div>
+                <span class="text-xs font-semibold text-white leading-tight">Green Spaces<br />Analysis</span>
+              </div>
+
+              <!-- Feature 2 -->
+              <div
+                class="flex flex-col items-center text-center p-3 rounded-2xl bg-white/15 backdrop-blur-md border border-white/25 shadow hover:bg-white/20 transition-all duration-200">
+                <div
+                  class="w-12 h-12 rounded-full bg-rose-600/80 border-2 border-white/80 flex items-center justify-center text-white text-lg mb-2 shadow-inner">
+                  <i class="fa-solid fa-temperature-half"></i>
+                </div>
+                <span class="text-xs font-semibold text-white leading-tight">Urban Heat<br />Monitoring</span>
+              </div>
+
+              <!-- Feature 3 -->
+              <div
+                class="flex flex-col items-center text-center p-3 rounded-2xl bg-white/15 backdrop-blur-md border border-white/25 shadow hover:bg-white/20 transition-all duration-200">
+                <div
+                  class="w-12 h-12 rounded-full bg-teal-600/80 border-2 border-white/80 flex items-center justify-center text-white text-lg mb-2 shadow-inner">
+                  <i class="fa-solid fa-microchip"></i>
+                </div>
+                <span class="text-xs font-semibold text-white leading-tight">AI / ML<br />Predictions</span>
+              </div>
+
+              <!-- Feature 4 -->
+              <div
+                class="flex flex-col items-center text-center p-3 rounded-2xl bg-white/15 backdrop-blur-md border border-white/25 shadow hover:bg-white/20 transition-all duration-200">
+                <div
+                  class="w-12 h-12 rounded-full bg-emerald-700/80 border-2 border-white/80 flex items-center justify-center text-white text-lg mb-2 shadow-inner">
+                  <i class="fa-solid fa-chart-line"></i>
+                </div>
+                <span class="text-xs font-semibold text-white leading-tight">Policy Impact<br />Evaluation</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Single Crisp Login Form Card -->
+          <div class="lg:col-span-5 flex justify-center lg:justify-end">
+            <div
+              class="w-full max-w-md bg-white rounded-3xl p-8 sm:p-9 shadow-2xl border border-slate-100 flex flex-col relative z-20">
+
+              <!-- Avatar Header -->
+              <div class="flex flex-col items-center text-center mb-6">
+                <div
+                  class="w-16 h-16 rounded-full bg-emerald-800 text-white flex items-center justify-center text-2xl shadow-md mb-3 ring-4 ring-emerald-50">
+                  <i class="fa-solid fa-user"></i>
+                </div>
+                <h2 class="text-2xl font-bold tracking-tight text-slate-900">User Login</h2>
+                <p class="text-xs sm:text-sm text-slate-500 mt-1">Access the PRJ-20 Smart City Resilience Dashboard</p>
+              </div>
+
+              <!-- Form Inputs -->
+              <form id="loginForm" class="space-y-4">
+                <!-- Username / Email -->
+                <div>
+                  <div class="relative">
+                    <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-slate-400">
+                      <i class="fa-regular fa-envelope"></i>
+                    </span>
+                    <input type="text" id="username" name="username" autocomplete="username" required
+                      placeholder="Username"
+                      class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent text-sm font-medium text-slate-800 placeholder-slate-400 bg-slate-50/50 hover:bg-white transition" />
+                  </div>
+                </div>
+
+                <!-- Password -->
+                <div>
+                  <div class="relative">
+                    <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-slate-400">
+                      <i class="fa-solid fa-lock"></i>
+                    </span>
+                    <input type="password" id="password" name="password" autocomplete="current-password" required
+                      placeholder="Password"
+                      class="w-full pl-10 pr-11 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent text-sm font-medium text-slate-800 placeholder-slate-400 bg-slate-50/50 hover:bg-white transition" />
+                    <button type="button" id="togglePw"
+                      class="absolute inset-y-0 right-0 flex items-center pr-3.5 text-slate-400 hover:text-slate-600 transition">
+                      <i class="fa-regular fa-eye"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Remember Me & Forgot Password -->
+                <div class="flex items-center justify-between text-xs pt-1">
+                  <label class="flex items-center space-x-2 text-slate-600 cursor-pointer select-none">
+                    <input type="checkbox"
+                      class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 border-slate-300">
+                    <span class="font-medium">Remember me</span>
+                  </label>
+                  <a href="#forgot" class="font-semibold text-emerald-700 hover:text-emerald-800 transition">
+                    Forgot Password?
+                  </a>
+                </div>
+
+                <p id="loginMsg" class="text-xs font-semibold text-red-600 min-h-[1rem]" role="alert"></p>
+                <!-- Primary Login Button -->
+                <button type="submit"
+                  class="w-full py-3.5 px-4 bg-emerald-800 hover:bg-emerald-900 active:bg-emerald-950 text-white font-bold text-sm rounded-xl shadow-lg shadow-emerald-900/20 flex items-center justify-center space-x-2 transition duration-150 transform hover:-translate-y-0.5">
+                  <i class="fa-solid fa-right-to-bracket text-base"></i>
+                  <span>Login</span>
+                </button>
+
+                <!-- Divider -->
+                <div class="relative flex py-2 items-center">
+                  <div class="flex-grow border-t border-slate-200"></div>
+                  <span class="flex-shrink mx-3 text-xs font-bold text-slate-400 tracking-wider">OR</span>
+                  <div class="flex-grow border-t border-slate-200"></div>
+                </div>
+
+                <!-- Google Sign-In -->
+                <div id="googleBtn"
+                  class="w-full min-h-[46px] bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm rounded-xl border border-slate-200 shadow-sm flex items-center justify-center space-x-2 transition duration-150 cursor-pointer"
+                  role="button" tabindex="0">
+                  <i class="fa-brands fa-google text-[#4285F4]"></i>
+                  <span>Continue with Google</span>
+                </div>
+
+                <!-- Sign Up Button -->
+                <button id="signupBtn" type="button"
+                  class="w-full py-3 px-4 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm rounded-xl border border-slate-200 shadow-sm flex items-center justify-center space-x-2 transition duration-150">
+                  <i class="fa-solid fa-user-plus text-slate-500"></i>
+                  <span>Sign Up / Create Account</span>
+                </button>
+              </form>
+
+              <!-- Security Info Footer Chip -->
+              <div class="mt-6 p-3.5 rounded-2xl bg-emerald-50/80 border border-emerald-100 flex items-start space-x-3">
+                <div class="text-emerald-600 mt-0.5 flex-shrink-0">
+                  <i class="fa-solid fa-shield-halved text-sm"></i>
+                </div>
+                <div class="text-[11px] leading-tight">
+                  <p class="font-bold text-emerald-900">Secure • Data-Driven • Policy-Oriented</p>
+                  <p class="text-emerald-700 mt-0.5 font-medium">A decision support platform for resilient and greener
+                    Indian cities.</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Global Footer -->
+  <footer
+    class="w-full bg-white border-t border-slate-200 px-8 py-4 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 space-y-2 sm:space-y-0 shadow-inner">
+    <div>
+      © 2025 Smart City Resilience Portal (PRJ-20). Ministry of Housing and Urban Affairs.
+    </div>
+    <div class="flex items-center space-x-4 font-medium">
+      <a href="#terms" class="hover:text-emerald-700 transition">Terms of Service</a>
+      <span>•</span>
+      <a href="#privacy" class="hover:text-emerald-700 transition">Privacy Policy</a>
+      <span>•</span>
+      <a href="#gis" class="hover:text-emerald-700 transition">GIS Support</a>
+    </div>
+  </footer>
+
+  <script src="js/common.js?v=brand_v133"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script>
+    if (Auth.token()) location.replace('/app/overview.html');
+    const msg = t => document.getElementById('loginMsg').textContent = t || '';
+    document.getElementById('togglePw').onclick = () => { const p = document.getElementById('password'); p.type = p.type === 'password' ? 'text' : 'password'; };
+    async function login(u, p) {
+      const r = await fetch(API + '/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ username: u, password: p }) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(typeof j.detail === 'string' ? j.detail : 'Login failed');
+      Auth.save(j);
+      location.href = '/app/overview.html';
+    }
+    document.getElementById('loginForm').addEventListener('submit', async e => {
+      e.preventDefault(); msg('');
+      try { await login(username.value.trim(), password.value); } catch (err) { msg(err.message); }
+    });
+    async function googleLogin(response) {
+      msg('');
+      const r = await fetch(API + '/auth/google', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ credential: response.credential })
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(typeof j.detail === 'string' ? j.detail : 'Google sign-in failed');
+      Auth.save(j);
+      location.href = '/app/overview.html';
+    }
+    async function setupGoogle() {
+      const button = document.getElementById('googleBtn');
+      try {
+        const r = await fetch(API + '/auth/google/config');
+        const config = await r.json();
+        if (!config.enabled || !config.client_id) {
+          button.onclick = () => msg('Google sign-in is not configured. Set GOOGLE_CLIENT_ID in the backend .env file.');
+          button.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') button.click(); };
+          return;
+        }
+        const waitForGoogle = () => {
+          if (!window.google?.accounts?.id) return setTimeout(waitForGoogle, 100);
+          google.accounts.id.initialize({ client_id: config.client_id, callback: response => googleLogin(response).catch(err => msg(err.message)) });
+          button.innerHTML = '';
+          button.className = 'w-full min-h-[46px] flex items-center justify-center';
+          google.accounts.id.renderButton(button, { theme: 'outline', size: 'large', width: 360, text: 'continue_with' });
+        };
+        waitForGoogle();
+      } catch {
+        button.onclick = () => msg('Unable to load Google sign-in. Please use username and password.');
+      }
+    }
+    setupGoogle();
+    document.getElementById('signupBtn').onclick = async () => {
+      msg('');
+      const u = username.value.trim(), p = password.value;
+      if (!u || p.length < 8) return msg('Enter a username (letters, digits, _ . -) and a password of at least 8 characters, then click Sign Up.');
+      const r = await fetch(API + '/auth/register', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: u, password: p }) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) return msg(Array.isArray(j.detail) ? j.detail[0].msg : (j.detail || 'Sign up failed'));
+      try { await login(u, p); } catch (err) { msg(err.message); }
+    };
+  </script>
+</body>
+
+</html>
