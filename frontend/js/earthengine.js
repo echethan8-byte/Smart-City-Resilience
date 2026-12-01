@@ -25,7 +25,8 @@
       ['hot', 'Hotspots (Gi*)', 'fa-crosshairs'],
     ];
     let selCity = Sel.get('city', 'all');
-    let year = +Sel.get('year', 2024);
+    let year = +Sel.get('year', YEARS[0]);
+    if (!YEARS.includes(year)) year = YEARS[0];
     let mapLayer = Sel.get('gee_layer', 'lst');
 
     const render = async () => {

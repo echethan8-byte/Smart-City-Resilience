@@ -5,7 +5,8 @@
   try {
     const [{ ready }, models] = await Promise.all([loadCities(), api('/ml/models')]);
     let city = Sel.get('city', ready[0].id); if (!ready.find(c => c.id === city)) city = ready[0].id;
-    let model = 'random_forest', year = +Sel.get('year', 2024), k = 4;
+    let model = 'random_forest', year = +Sel.get('year', YEARS[0]), k = 4;
+    if (!YEARS.includes(year)) year = YEARS[0];
     const trainable = models.filter(m => m.task === 'LST regression');
     main.innerHTML = `
       <div class="flex flex-wrap items-end justify-between gap-3">${UI.pageTitle('fa-brain', 'AI / ML Models', 'Land-surface-temperature regression from NDVI/NDBI/NDWI, explainability, scenarios and thermal clustering')}
@@ -34,13 +35,18 @@
       try {
         const m = retrain ? await api('/ml/train', { method: 'POST', body: { city, model } }) : await api(`/ml/${city}/performance?model=${model}`);
         $('#banner').innerHTML = UI.banner(m.data_source);
-        const imp = m.permutation_importance;
+        const imp = m.permutation_importance || {};
+        const impRows = Object.entries(imp).map(([k, v]) => [`<b>${VAR_LABEL[k] || k}</b>`, fx(v, 4)]);
         $('#perf').innerHTML = UI.card(`Performance – ${NAMES[city]} / ${model.replace('_', ' ')}`, `
           <div class="mb-3 text-center" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;">${[['R²', fx(m.metrics.r2, 3)], ['RMSE °C', fx(m.metrics.rmse, 2)], ['MAE °C', fx(m.metrics.mae, 2)], ['MAPE %', fx(m.metrics.mape, 2) + '%']].map(([l, v]) => `<div class="rounded-lg bg-slate-50 border border-slate-200 p-2"><p class="text-[10px] text-slate-500 font-semibold">${l}</p><p class="text-xl font-black">${v}</p></div>`).join('')}</div>
-          <p class="text-[11px] text-slate-500 mb-2">Temporal hold-out: trained on years before ${m.metrics.test_year}, tested on ${m.metrics.test_year} (${m.metrics.n_train} train / ${m.metrics.n_test} test cells).</p>
-          <div class="chart-box" style="height:160px"><canvas id="cImp"></canvas></div><p class="text-[11px] text-slate-500 mt-1">Permutation importance on the test year (drop in R² when a feature is shuffled).</p>`,
+          <p class="text-[11px] text-slate-500 mb-2">Temporal hold-out: trained on years before <b>${m.metrics.test_year}</b>, tested on <b>${m.metrics.test_year}</b> (${m.metrics.n_train} train / ${m.metrics.n_test} test cells) &bull; Target: <b>LST (°C)</b>.</p>
+          <div style="display:grid;grid-template-columns:minmax(0,1.4fr) minmax(180px,1fr);gap:12px;align-items:center;">
+            <div class="chart-box" style="height:165px;min-width:0;"><canvas id="cImp"></canvas></div>
+            <div style="min-width:0;">${UI.table(['Feature', 'Importance (ΔR²)'], impRows)}</div>
+          </div>
+          <p class="text-[11px] text-slate-500 mt-1.5">Permutation importance on test year ${m.metrics.test_year} (drop in R² when a feature is shuffled).</p>`,
           '', `<button id="retrain" class="text-xs font-bold text-emerald-700 hover:underline"><i class="fa-solid fa-rotate mr-1"></i>Retrain</button>`);
-        chart('cImp', { type: 'bar', data: { labels: Object.keys(imp).map(x => VAR_LABEL[x]), datasets: [{ data: Object.values(imp), backgroundColor: '#059669' }] }, options: { indexAxis: 'y', plugins: { legend: { display: false } } } });
+        chart('cImp', { type: 'bar', data: { labels: Object.keys(imp).map(x => VAR_LABEL[x] || x), datasets: [{ data: Object.values(imp), backgroundColor: ['#059669', '#0284c7', '#64748b'] }] }, options: { indexAxis: 'y', plugins: { legend: { display: false } } } });
         $('#retrain').onclick = () => loadPerf(true);
       } catch (e) { $('#perf').innerHTML = UI.error(e); }
     };

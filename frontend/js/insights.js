@@ -5,7 +5,8 @@
   try {
     const { ready } = await loadCities();
     let city = Sel.get('city', ready[0].id); if (!ready.find(c => c.id === city)) city = ready[0].id;
-    let year = +Sel.get('year', 2024);
+    let year = +Sel.get('year', YEARS[0]);
+    if (!YEARS.includes(year)) year = YEARS[0];
     main.innerHTML = `<div class="flex flex-wrap items-end justify-between gap-3">${UI.pageTitle('fa-lightbulb', 'Key Insights & Recommendations', 'Rule-based findings from the data, plus the most heat-vulnerable locations')}
       <div class="flex gap-3">${UI.select('citySel', 'City', ready.map(c => [c.id, c.name]), city)}${UI.select('yearSel', 'Year', YEARS, year)}</div></div><div id="body">${UI.loading()}</div>`;
     const SEV = {

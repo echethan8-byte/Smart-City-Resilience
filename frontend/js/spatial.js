@@ -5,7 +5,8 @@
   try {
     const { ready } = await loadCities();
     let city = Sel.get('city', ready[0].id); if (!ready.find(c => c.id === city)) city = ready[0].id;
-    let year = +Sel.get('year', 2024), layer = 'ndvi';
+    let year = +Sel.get('year', YEARS[0]); if (!YEARS.includes(year)) year = YEARS[0];
+    let layer = 'ndvi';
     const LAYERS = [['ndvi', 'NDVI – Vegetation', 'fa-leaf'], ['lst', 'LST – Temperature', 'fa-temperature-half'], ['ndbi', 'NDBI – Built-up', 'fa-building'],
       ['ndwi', 'NDWI – Water', 'fa-droplet'], ['suhi', 'SUHI – Heat island', 'fa-fire'], ['lulc', 'LULC – Land cover', 'fa-layer-group'], ['hot', 'Hotspots (Gi*)', 'fa-crosshairs']];
 
@@ -52,8 +53,19 @@
       const [sum, lulc, gs, st, heat] = await Promise.all([api(`/indices/${city}?year=${year}`), api(`/spatial/${city}/lulc?year=${year}`),
         api(`/spatial/${city}/green-space`), api(`/spatial/${city}/statistics?year=${year}`), api(`/spatial/${city}/urban-heat?year=${year}`)]);
       const s = sum.indices[idx], m = st.morans_i.lst;
+      const allIdxRows = ['ndvi', 'lst', 'ndbi', 'ndwi', 'suhi'].filter(k => sum.indices[k]).map(k => {
+        const d = sum.indices[k];
+        const on = k === idx;
+        const lbl = on ? `<b class="text-emerald-700">${VAR_LABEL[k]} ●</b>` : `<b>${VAR_LABEL[k]}</b>`;
+        return [lbl, fx(d.mean, 3), fx(d.median, 3), fx(d.std, 3), fx(d.min, 2), fx(d.max, 2)];
+      });
+      const hc = st.hotspot_counts || {};
+      const hotTotal = Object.entries(hc).filter(([k]) => k.startsWith('hot')).reduce((a, [, n]) => a + n, 0);
+      const coldTotal = Object.entries(hc).filter(([k]) => k.startsWith('cold')).reduce((a, [, n]) => a + n, 0);
       $('#side').innerHTML =
-        UI.card(`${VAR_LABEL[idx]} statistics (${year})`, UI.table(['Metric', 'Value'], [['Mean', fx(s.mean, 3)], ['Median', fx(s.median, 3)], ['Std. dev.', fx(s.std, 3)], ['Min', fx(s.min, 3)], ['P10', fx(s.p10, 3)], ['P90', fx(s.p90, 3)], ['Max', fx(s.max, 3)]]) + `<p class="text-[11px] text-slate-500 mt-2">${sum.n_cells} analysis cells (~1.6 km)</p>`) +
+        UI.card(`All Indices Summary (${year}) – Active: ${VAR_LABEL[idx]}`,
+          UI.table(['Index', 'Mean', 'Median', 'Std', 'Min', 'Max'], allIdxRows) +
+          `<p class="text-[11px] text-slate-500 mt-2">${VAR_LABEL[idx]} P10: <b>${fx(s.p10, 3)}</b> &bull; P90: <b>${fx(s.p90, 3)}</b> &bull; ${sum.n_cells} analysis cells (~1.6 km)</p>`) +
         UI.card('Land cover (rule-based from indices)', `<div class="grid grid-cols-2 gap-2 items-center"><div class="chart-box" style="height:165px"><canvas id="cLulc"></canvas></div>${UI.table(['Class', '%'], lulc.distribution.map(d => {
           const col = LULC_COLORS[d.code] || '#64748b';
           const pct = fx(d.share_pct, 1);
@@ -63,10 +75,11 @@
           ];
         }))}</div>`) +
         UI.card('Green cover over time', '<div class="chart-box" style="height:170px"><canvas id="cGreenTs"></canvas></div><p class="text-[11px] text-slate-500 mt-1">Share of cells with NDVI ≥ 0.3</p>') +
-        UI.card('Spatial statistics', UI.table(['Measure', 'Value'], [
+        UI.card('Spatial statistics & Gi* hotspots', UI.table(['Measure', 'Value'], [
           ["Moran's I (LST)", `${fx(m.morans_i, 3)} (p=${fx(m.p_value, 3)}) – ${m.interpretation}`],
           ["Moran's I (NDVI)", fx(st.morans_i.ndvi.morans_i, 3)],
-          ['Hot-spot cells (Gi*)', Object.entries(st.hotspot_counts).filter(([k]) => k.startsWith('hot')).reduce((a, [, n]) => a + n, 0)],
+          ['Hot-spot cells (Gi*)', `${hotTotal} (99%: ${hc.hot_99 || 0}, 95%: ${hc.hot_95 || 0}, 90%: ${hc.hot_90 || 0})`],
+          ['Cold-spot cells (Gi*)', `${coldTotal} (99%: ${hc.cold_99 || 0}, 95%: ${hc.cold_95 || 0}, 90%: ${hc.cold_90 || 0})`],
           ['corr(LST, NDVI)', fx(heat.correlations.lst_vs_ndvi, 2)], ['corr(LST, NDBI)', fx(heat.correlations.lst_vs_ndbi, 2)]]));
       chart('cLulc', { type: 'doughnut', data: { labels: lulc.distribution.map(d => d.class), datasets: [{ data: lulc.distribution.map(d => d.share_pct), backgroundColor: lulc.distribution.map(d => LULC_COLORS[d.code]) }] }, options: { plugins: { legend: { display: false } } } });
       chart('cGreenTs', { type: 'line', data: { labels: gs.series.map(r => r.year), datasets: [{ label: 'Green cover %', data: gs.series.map(r => r.green_cover_pct), borderColor: '#047857', backgroundColor: 'rgba(4,120,87,.15)', fill: true, tension: .2 }] }, options: { plugins: { legend: { display: false } } } });
@@ -75,7 +88,7 @@
     const run = () => Promise.all([drawMap(), drawSide()]).catch(e => { $('#side').innerHTML = UI.error(e); });
     $('#citySel').onchange = e => { city = e.target.value; Sel.set('city', city); run(); };
     $('#yearSel').onchange = e => { year = +e.target.value; Sel.set('year', year); run(); };
-    $('#tabs').onclick = e => { const b = e.target.closest('.tab'); if (b) { layer = b.dataset.k; drawMap().catch(err => $('#banner').innerHTML = UI.error(err)); drawSide(); } };
+    $('#tabs').onclick = e => { const b = e.target.closest('.tab'); if (b) { layer = b.dataset.k; drawMap().catch(err => $('#banner').innerHTML = UI.error(err)); drawSide().catch(err => $('#side').innerHTML = UI.error(err)); } };
     run();
   } catch (e) { main.innerHTML = UI.error(e); }
 })();

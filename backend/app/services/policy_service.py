@@ -8,7 +8,7 @@ from app.core.config import settings
 from app.services import satellite_service as sat
 from app.utils.geo_utils import haversine_km
 
-OUTCOMES = ["lst", "ndvi", "suhi"]
+OUTCOMES = ["lst", "ndvi", "suhi", "ndbi", "ndwi"]
 
 
 def load_interventions(city: str | None = None) -> pd.DataFrame:
@@ -41,6 +41,7 @@ def evaluate(iv: dict) -> dict:
         raise ValueError("Fewer than 3 cells inside the intervention radius; increase radius_km")
 
     pre = df[df.year.isin(pre_years)].groupby("cell_id")[["lst", "ndvi", "ndbi"]].mean()
+    pre_cov = df[df.year.isin(pre_years)].groupby("cell_id")[["lst", "ndvi", "ndbi", "ndwi", "suhi"]].mean()
     post = df[df.year.isin(post_years)].groupby("cell_id")[OUTCOMES].mean()
     pre_out = df[df.year.isin(pre_years)].groupby("cell_id")[OUTCOMES].mean()
 
@@ -50,9 +51,10 @@ def evaluate(iv: dict) -> dict:
     nn = NearestNeighbors(n_neighbors=1).fit(((C - mu) / sd).values)
     _, j = nn.kneighbors(((T - mu) / sd).values)
     matched_ids = C.index.values[j[:, 0]]
-    balance = {v: {"treated_pre_mean": round(float(T[v].mean()), 3),
-                   "matched_control_pre_mean": round(float(pre.loc[matched_ids, v].mean()), 3),
-                   "all_pool_pre_mean": round(float(C[v].mean()), 3)} for v in ["lst", "ndvi", "ndbi"]}
+    balance = {v: {"treated_pre_mean": round(float(pre_cov.loc[treated_ids, v].mean()), 3),
+                   "matched_control_pre_mean": round(float(pre_cov.loc[matched_ids, v].mean()), 3),
+                   "all_pool_pre_mean": round(float(pre_cov.loc[pool_ids, v].mean()), 3)}
+               for v in ["lst", "ndvi", "ndbi", "ndwi", "suhi"]}
 
     res = {}
     for v in OUTCOMES:
@@ -77,8 +79,15 @@ def evaluate(iv: dict) -> dict:
               "control_pre_slope": round(float(np.polyfit(sc.index, sc.values, 1)[0]), 4)}
         pt["slope_gap"] = round(pt["treated_pre_slope"] - pt["control_pre_slope"], 4)
 
+    cell_lookup = cells.set_index("cell_id")[["lat", "lon"]]
+    treated_pts = [{"cell_id": str(cid), "lat": round(float(cell_lookup.loc[cid, "lat"]), 4),
+                    "lon": round(float(cell_lookup.loc[cid, "lon"]), 4)} for cid in treated_ids]
+    control_pts = [{"cell_id": str(cid), "lat": round(float(cell_lookup.loc[cid, "lat"]), 4),
+                    "lon": round(float(cell_lookup.loc[cid, "lon"]), 4)} for cid in dict.fromkeys(matched_ids)]
+
     return {"intervention": iv, "data_source": sat.data_source(city), "design": "1:1 nearest-neighbour matching + DiD",
             "n_treated_cells": int(len(treated_ids)), "n_control_cells": int(len(set(matched_ids))),
+            "treated_points": treated_pts, "control_points": control_pts,
             "pre_years": [int(y) for y in pre_years], "post_years": [int(y) for y in post_years],
             "covariate_balance": balance, "effects": res, "parallel_trends_pre_period": pt,
             "interpretation": "Negative LST ATT = treated area warmed less (or cooled more) than matched controls.",

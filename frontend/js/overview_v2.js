@@ -5,7 +5,8 @@
   try {
     const { all, ready } = await loadCities();
     if (!ready.length) { main.innerHTML = UI.error('No city has a boundary yet.'); return; }
-    let year = +Sel.get('year', 2024);
+    let year = +Sel.get('year', YEARS[0]);
+    if (!YEARS.includes(year)) year = YEARS[0];
     let selCity = Sel.get('city', 'all');
     if (selCity !== 'all' && !ready.find(c => c.id === selCity)) selCity = 'all';
 
