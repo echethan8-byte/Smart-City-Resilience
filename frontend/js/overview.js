@@ -81,13 +81,13 @@
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5 pb-2 border-b border-slate-100">
               <div class="flex items-center gap-2">
-                <span class="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold text-sm shadow-sm">
+                <span class="rounded-lg text-white flex items-center justify-center font-bold text-sm shadow-sm shrink-0" style="width:34px;height:34px;background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#ffffff;">
                   <i class="fa-solid fa-satellite"></i>
                 </span>
                 <div>
                   <h3 class="text-sm font-bold text-slate-800 leading-tight flex items-center gap-1.5">
                     Google Earth Engine Map
-                    <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border" style="background-color:#d1fae5;color:#065f46;border-color:#6ee7b7;">
                       <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-ping"></span> Live Satellite Data
                     </span>
                   </h3>
@@ -116,15 +116,15 @@
         </section>
 
         <div class="lg:col-span-7 space-y-3.5">
-          ${UI.card(isSingle ? `${NAMES[selCity]} Mean LST Trend (°C)` : 'Mean LST by city (°C)', '<div class="chart-box" style="height:210px"><canvas id="cLst"></canvas></div>')}
+          ${UI.card(`<i class="fa-solid fa-temperature-high text-red-600 mr-2"></i>${isSingle ? `${NAMES[selCity]} Mean LST Trend (°C)` : 'Mean LST by city (°C)'}`, '<div class="chart-box" style="height:210px"><canvas id="cLst"></canvas></div>')}
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-            ${UI.card(isSingle ? `${NAMES[selCity]} Green cover (%)` : 'Green cover by city (%)', '<div class="chart-box" style="height:220px"><canvas id="cGreen"></canvas></div>')}
-            ${UI.card(isSingle ? `${NAMES[selCity]} Vulnerability classes (${year})` : `Vulnerability classes (${year})`, '<div class="chart-box" style="height:220px"><canvas id="cVuln"></canvas></div>')}
+            ${UI.card(`<i class="fa-solid fa-leaf text-emerald-600 mr-2"></i>${isSingle ? `${NAMES[selCity]} Green cover (%)` : 'Green cover by city (%)'}`, '<div class="chart-box" style="height:220px"><canvas id="cGreen"></canvas></div>')}
+            ${UI.card(`<i class="fa-solid fa-fire text-orange-600 mr-2"></i>${isSingle ? `${NAMES[selCity]} Vulnerability classes (${year})` : `Vulnerability classes (${year})`}`, '<div class="chart-box" style="height:220px"><canvas id="cVuln"></canvas></div>')}
           </div>
         </div>
       </section>
 
-      ${UI.card('Cities compared', UI.table(['City', 'Cells', 'Mean LST °C', 'Δ LST', 'Mean NDVI', 'Green %', 'Built-up %', 'SUHI °C', 'High vuln. %'],
+      ${UI.card('<i class="fa-solid fa-city text-emerald-700 mr-2"></i>Cities compared', UI.table(['City', 'Cells', 'Mean LST °C', 'Δ LST', 'Mean NDVI', 'Green %', 'Built-up %', 'SUHI °C', 'High vuln. %'],
         k.map(c => {
           const isRow = c.city === selCity;
           const label = isRow ? `<b class="text-emerald-700">▶ ${NAMES[c.city]} (Active)</b>` : `<b>${NAMES[c.city]}</b>`;

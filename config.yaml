@@ -17,7 +17,7 @@ cities:
 
 analysis:
   start_year: 2015
-  end_year: 2024
+  end_year: 2026
   grid_step_deg: 0.015              # ~1.6 km analysis cells
   season: [3, 5]                    # Mar-May pre-monsoon composite (peak heat in India)
   hotspot_neighbors: 8

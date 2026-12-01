@@ -80,7 +80,8 @@ def _load(city_id: str, model: str) -> dict:
         train(city_id, model)
     art = joblib.load(p)
     meta = art.get("meta", {})
-    if meta.get("data_source") != sat.data_source(city_id) or "mape" not in meta.get("metrics", {}):
+    latest_yr = int(sat.get_features(city_id).year.max())
+    if meta.get("data_source") != sat.data_source(city_id) or "mape" not in meta.get("metrics", {}) or meta.get("metrics", {}).get("test_year") != latest_yr:
         train(city_id, model)
         art = joblib.load(p)
     return art

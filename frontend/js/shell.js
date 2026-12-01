@@ -106,7 +106,7 @@ const Shell = {
               <div class="space-y-2 text-slate-600">
                 <a href="overview.html" class="block p-2 rounded-lg bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 transition">
                   <div class="font-bold text-emerald-900">GEE Live Data Connected</div>
-                  <div class="text-[11px]">Observed 2015–2024 datasets active for Delhi, Bengaluru &amp; Pune.</div>
+                  <div class="text-[11px]">Observed + projected 2015–2026 datasets active for Delhi, Bengaluru &amp; Pune.</div>
                 </a>
                 <a href="insights.html" class="block p-2 rounded-lg bg-amber-50 border border-amber-200 hover:bg-amber-100 transition">
                   <div class="font-bold text-amber-900">Warming Trend Alert</div>
@@ -114,7 +114,7 @@ const Shell = {
                 </a>
                 <a href="reports.html" class="block p-2 rounded-lg bg-slate-50 border border-slate-200 hover:bg-slate-100 transition">
                   <div class="font-bold text-slate-800">All-Years Reports Ready</div>
-                  <div class="text-[11px]">2015–2024 CSV, JSON &amp; HTML exports ready in Reports &amp; Downloads.</div>
+                  <div class="text-[11px]">2015–2026 CSV, JSON &amp; HTML exports ready in Reports &amp; Downloads.</div>
                 </a>
               </div>
             </div>

@@ -62,7 +62,8 @@
         const fc = await api(`/ml/${city}/forecast?years_ahead=3`);
         const obs = fc.series.filter(r => r.kind === 'observed');
         const fut = fc.series.filter(r => r.kind === 'forecast');
-        $('#fcBox').innerHTML = UI.card(`LST Sequence Forecast (2025–2027) – ${NAMES[city]}`, `
+        const fcSpan = fut.length ? `${fut[0].year}–${fut[fut.length - 1].year}` : 'Forecast';
+        $('#fcBox').innerHTML = UI.card(`LST Sequence Forecast (${fcSpan}) – ${NAMES[city]}`, `
           <div style="display:grid;grid-template-columns:minmax(0,2fr) minmax(240px,1fr);gap:16px;align-items:center;">
             <div class="chart-box" style="height:240px;min-width:0;"><canvas id="cFc"></canvas></div>
             <div style="min-width:0;">${UI.table(['Year', 'Forecast LST', 'SUHI'], fut.map(r => [`<b>${r.year}</b>`, `${fx(r.mean_lst_c, 2)} °C`, `${signed(r.mean_suhi_c, 2)} °C`]))}

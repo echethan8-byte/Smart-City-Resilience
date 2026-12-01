@@ -5,7 +5,7 @@
   try {
     const { ready } = await loadCities();
     let city = Sel.get('city', ready[0].id); if (!ready.find(c => c.id === city)) city = ready[0].id;
-    const yearOpts = [[0, 'All Years (2015–2024)'], ...YEARS.map(y => [y, String(y)])];
+    const yearOpts = [[0, 'All Years (2015–2026)'], ...YEARS.map(y => [y, String(y)])];
     let filterCity = 'all';
     let filterYear = 'all';
     let filterFmt = 'all';
@@ -38,7 +38,7 @@
           </select>
           <select id="rfYear" class="rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-700" style="padding:4px 8px;">
             <option value="all" ${filterYear === 'all' ? 'selected' : ''}>All Years Filter</option>
-            <option value="0" ${filterYear === '0' ? 'selected' : ''}>All Years (2015–2024)</option>
+            <option value="0" ${filterYear === '0' ? 'selected' : ''}>All Years (2015–2026)</option>
             ${YEARS.map(y => `<option value="${y}" ${String(filterYear) === String(y) ? 'selected' : ''}>${y}</option>`).join('')}
           </select>
           <select id="rfFmt" class="rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-700" style="padding:4px 8px;">
@@ -49,7 +49,7 @@
           </select>
         </div>`;
         $('#list').innerHTML = UI.card('Your reports', rows.length ? UI.table(['Created', 'City', 'Year', 'Format', ''], rows.map(r => {
-          const yrText = r.year === 0 ? 'All Years (2015–2024)' : r.year;
+          const yrText = r.year === 0 ? 'All Years (2015–2026)' : r.year;
           const fnTag = r.year === 0 ? 'all_years' : r.year;
           return [new Date(r.created_at).toLocaleString(), NAMES[r.city] || esc(r.city), yrText, r.format.toUpperCase(),
             `<button data-id="${esc(r.id)}" data-n="${esc(r.city)}_${fnTag}.${esc(r.format)}" class="dl inline-flex items-center text-emerald-700 font-bold hover:underline" style="gap:6px;white-space:nowrap;padding:4px 8px;border-radius:6px;background-color:#ecfdf5;"><i class="fa-solid fa-download shrink-0"></i><span>Download</span></button>`];

@@ -5,7 +5,7 @@
   try {
     const { ready } = await loadCities();
     let city = Sel.get('city', ready[0].id); if (!ready.find(c => c.id === city)) city = ready[0].id;
-    let fvar = 'lst', y0 = 2015, y1 = 2024, horizon = 5;
+    let fvar = 'lst', y0 = 2015, y1 = 2026, horizon = 5;
     const VARS = ['ndvi', 'ndbi', 'ndwi', 'lst', 'suhi'];
     main.innerHTML = `
       <div class="flex flex-wrap items-end justify-between gap-3">${UI.pageTitle('fa-chart-line', 'Time-Series Analysis', 'Annual trends, significance tests, change detection and baseline forecasts')}
@@ -18,7 +18,7 @@
       $('#body').innerHTML = `${UI.banner(cov.data_source)}<div class="space-y-3.5 mt-3.5">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
           ${UI.card('Temporal trends of environmental indices', '<div class="chart-box" style="height:300px"><canvas id="cTrend"></canvas></div>', 'lg:col-span-7')}
-          ${UI.card('Trend statistics (2015–2024)', UI.table(['Variable', 'Slope / yr', 'Total Δ', 'R²', 'Mann-Kendall p', 'Sig.'],
+          ${UI.card('Trend statistics (2015–2026)', UI.table(['Variable', 'Slope / yr', 'Total Δ', 'R²', 'Mann-Kendall p', 'Sig.'],
             trends.map(t => [`<b>${VAR_LABEL[t.variable]}</b>`, signed(t.slope_per_year, 4), signed(t.total_change, 3), fx(t.r2, 2), fx(t.mann_kendall_p, 4),
               t.significant_5pct ? '<span class="text-emerald-700 font-bold">yes</span>' : 'no'])) +
             '<p class="text-[11px] text-slate-500 mt-2">OLS slope on city-mean annual values; Mann-Kendall (Kendall τ) p-value. Sig. = OLS p &lt; 0.05. Ten annual points only – interpret with care.</p>', 'lg:col-span-5')}

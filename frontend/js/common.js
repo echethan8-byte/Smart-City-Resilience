@@ -68,10 +68,22 @@ const VAR_LABEL = { ndvi: 'NDVI', ndbi: 'NDBI', ndwi: 'NDWI', lst: 'LST (°C)', 
 const UI = {
   card: (title, body, cls = '', right = '') => `<section class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 ${cls}">
     ${title ? `<div class="flex items-center justify-between mb-3"><h3 class="text-sm font-bold text-slate-800">${title}</h3>${right}</div>` : ''}${body}</section>`,
-  kpi: (icon, label, value, sub = '', tone = 'emerald') => `<div class="bg-white rounded-xl border border-slate-200 shadow-sm p-3.5 flex items-center justify-between">
-    <div class="w-11 h-11 rounded-full bg-${tone}-500 text-white flex items-center justify-center shrink-0"><i class="fa-solid ${icon}"></i></div>
-    <div class="text-right"><p class="text-xs font-semibold text-slate-500">${label}</p><p class="text-2xl font-black text-slate-800">${value}</p>
-    <p class="text-[11px] text-slate-500">${sub}</p></div></div>`,
+  kpi: (icon, label, value, sub = '', tone = 'emerald') => {
+    const T = {
+      emerald: { border: '#059669', grad: 'linear-gradient(135deg,#10b981,#047857)', bg: 'linear-gradient(180deg,#f0fdf4 0%,#ffffff 60%)', val: '#065f46', pill: '#dcfce7', pillTxt: '#166534' },
+      red: { border: '#dc2626', grad: 'linear-gradient(135deg,#ef4444,#b91c1c)', bg: 'linear-gradient(180deg,#fef2f2 0%,#ffffff 60%)', val: '#991b1b', pill: '#fee2e2', pillTxt: '#991b1b' },
+      slate: { border: '#475569', grad: 'linear-gradient(135deg,#64748b,#334155)', bg: 'linear-gradient(180deg,#f8fafc 0%,#ffffff 60%)', val: '#1e293b', pill: '#e2e8f0', pillTxt: '#334155' },
+      orange: { border: '#ea580c', grad: 'linear-gradient(135deg,#f97316,#c2410c)', bg: 'linear-gradient(180deg,#fff7ed 0%,#ffffff 60%)', val: '#9a3412', pill: '#ffedd5', pillTxt: '#9a3412' },
+    }[tone] || { border: '#059669', grad: 'linear-gradient(135deg,#10b981,#047857)', bg: '#ffffff', val: '#0f172a', pill: '#f1f5f9', pillTxt: '#334155' };
+    return `<div class="rounded-xl border border-slate-200 shadow-sm p-4 flex items-center justify-between transition hover:shadow-md" style="background:${T.bg};border-top:4px solid ${T.border};">
+      <div class="rounded-full text-white flex items-center justify-center shrink-0 shadow-md" style="width:48px;height:48px;border-radius:9999px;background:${T.grad};font-size:18px;"><i class="fa-solid ${icon}"></i></div>
+      <div class="text-right" style="min-width:0;">
+        <p class="text-xs font-bold text-slate-600">${label}</p>
+        <p class="text-2xl font-black tracking-tight my-0.5" style="color:${T.val};">${value}</p>
+        ${sub ? `<span class="inline-block text-[11px] font-semibold px-2 py-0.5 rounded-full" style="background:${T.pill};color:${T.pillTxt};">${sub}</span>` : ''}
+      </div>
+    </div>`;
+  },
   table: (heads, rows, cls = '') => `<div class="overflow-x-auto"><table class="w-full text-xs ${cls}"><thead><tr class="text-left text-slate-500 border-b border-slate-200">${heads.map(h => `<th class="py-1.5 pr-3 font-semibold">${h}</th>`).join('')}</tr></thead>
     <tbody>${rows.map(r => `<tr class="border-b border-slate-100">${r.map(c => `<td class="py-1.5 pr-3">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`,
   select: (id, label, options, value) => `<label class="flex flex-col text-xs font-semibold text-slate-500" style="display:flex;flex-direction:column;gap:4px;"><span>${label}</span>
@@ -100,7 +112,7 @@ async function loadCities() {
   const all = await api('/cities');
   return { all, ready: all.filter(c => c.boundary_available) };
 }
-const YEARS = Array.from({ length: 10 }, (_, i) => 2024 - i);   // 2015-2024, matches config.yaml
+const YEARS = Array.from({ length: 12 }, (_, i) => 2026 - i);   // 2015-2026, matches config.yaml
 
 /* ---------- charts ---------- */
 const _charts = {};
