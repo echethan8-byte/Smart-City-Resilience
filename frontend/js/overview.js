@@ -56,7 +56,7 @@
 
       main.innerHTML = `
       <div class="flex flex-wrap items-center justify-between gap-3">
-        ${UI.pageTitle('fa-gauge-high', isSingle ? `${NAMES[selCity]} Overview – PRJ-20` : 'Project Overview – PRJ-20', pageSubtitle)}
+        ${UI.pageTitle('fa-gauge-high', isSingle ? `${NAMES[selCity]} Overview` : 'Project Overview', pageSubtitle)}
         <div class="flex flex-wrap items-end gap-2.5">
           ${UI.select('citySel', 'City Filter', [['all', 'All Cities (Combined)'], ...ready.map(c => [c.id, c.name])], selCity)}
           ${UI.select('yearSel', 'Year', YEARS, year)}
